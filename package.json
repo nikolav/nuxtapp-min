@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
+    "build:docker": "bash ./build-docker.sh ",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
+    "generate:docker": "bash ./generate-docker.sh ",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "rebuild": "bash ./rebuild.sh ",

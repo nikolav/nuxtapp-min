@@ -1,0 +1,78 @@
+# Dependencies
+node_modules
+**/node_modules
+.pnpm-store
+.npm
+.yarn
+.yarn-cache
+.yarn-offline-cache
+
+# Build outputs & caches
+.nuxt
+.output
+.next
+.turbo
+.vite
+.vite-inspect
+.cache
+.dist
+dist
+coverage
+.eslintcache
+tsconfig.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Version control & CI
+.git
+.gitignore
+.gitattributes
+.github
+.gitlab
+.hg
+.svn
+
+# Editor & OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local databases & docs
+*.db
+*.sqlite
+*.sqlite3
+!server/db/*.sqlite
+data
+storage
+docs
+*.md
+
+# Docker files (exclude from context by default)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Tests (ignored by default, re-included below if needed for test builds)
+__tests__
+tests
+!test
+!test/**
+!vitest.config.ts
+!nuxt.config.ts
+!package.json
+!pnpm-lock.yaml
+!Dockerfile.test
+

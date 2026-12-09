@@ -11,10 +11,6 @@ export default defineNuxtConfig({
   },
 
   $production: {
-    sourcemap: {
-      server: false,
-      client: false,
-    },
     nitro: {
       compressPublicAssets: true,
     },
