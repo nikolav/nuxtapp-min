@@ -41,8 +41,6 @@ export default defineNuxtConfig({
   prerender: {
     routes: [...routesPrerender],
     ignore: [...routesIgnore],
-
-    // prevents crawling /en, /about, etc.
     crawlLinks: true,
   },
 
@@ -107,9 +105,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      crawlLinks: true,
-      failOnError: false,
-      ignore: ["/api/**"],
+      failOnError: true,
     },
   },
 
@@ -121,10 +117,5 @@ export default defineNuxtConfig({
 
     // keep generated route values / metadata
     scanPageMeta: true,
-  },
-
-  // Auto-imports config
-  imports: {
-    scan: false,
   },
 });
