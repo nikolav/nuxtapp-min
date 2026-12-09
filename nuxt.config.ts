@@ -63,6 +63,7 @@ export default defineNuxtConfig({
     "/_nuxt/**": {
       headers: { "cache-control": "public, max-age=31536000, immutable" },
     },
+    "/api/**": { cors: true, headers: { "Cache-Control": "no-cache" } },
   },
 
   app: {
@@ -101,6 +102,8 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    preset: "node-server",
+
     prerender: {
       crawlLinks: true,
       failOnError: false,
