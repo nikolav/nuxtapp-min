@@ -125,9 +125,4 @@ export default defineNuxtConfig({
     // keep generated route values / metadata
     scanPageMeta: true,
   },
-
-  // Auto-imports config
-  imports: {
-    scan: false,
-  },
 });
