@@ -11,10 +11,6 @@ export default defineNuxtConfig({
   },
 
   $production: {
-    sourcemap: {
-      server: false,
-      client: false,
-    },
     nitro: {
       compressPublicAssets: true,
     },
@@ -41,8 +37,6 @@ export default defineNuxtConfig({
   prerender: {
     routes: [...routesPrerender],
     ignore: [...routesIgnore],
-
-    // prevents crawling /en, /about, etc.
     crawlLinks: true,
   },
 
@@ -110,9 +104,7 @@ export default defineNuxtConfig({
     preset: "node-server",
 
     prerender: {
-      crawlLinks: true,
-      failOnError: false,
-      ignore: ["/api/**"],
+      failOnError: true,
     },
   },
 

@@ -1,4 +1,4 @@
 {
-  "prerender": [],
+  "prerender": ["/", "/about"],
   "ignore": []
 }
