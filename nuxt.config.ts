@@ -1,4 +1,8 @@
+import ROUTES from "./app/assets/routes-prerender.json";
+
 const SSR = true;
+
+const { prerender: routesPrerender, ignore: routesIgnore } = ROUTES;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -35,7 +39,8 @@ export default defineNuxtConfig({
   },
 
   prerender: {
-    routes: [],
+    routes: [...routesPrerender],
+    ignore: [...routesIgnore],
 
     // prevents crawling /en, /about, etc.
     crawlLinks: true,
@@ -83,8 +88,8 @@ export default defineNuxtConfig({
       bodyAttrs: {},
       script: [],
     },
-    pageTransition: { name: "ROUTE_TRANSITION_BLUR", mode: "in-out" },
-    layoutTransition: { name: "ROUTE_TRANSITION_BLUR" },
+    // pageTransition: { name: "ROUTE_TRANSITION_BLUR", mode: "in-out" },
+    // layoutTransition: { name: "ROUTE_TRANSITION_BLUR" },
   },
   css: ["~/assets/styles/app.scss"],
 

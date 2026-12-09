@@ -10,6 +10,7 @@ definePageMeta({
 
 <template>
   <div class="page--index">
+    <AppNavLineSimple />
     <h2>page:index</h2>
     <div>
       <small>
