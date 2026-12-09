@@ -4,7 +4,7 @@ services:
     #build:fresh>  docker compose build --pull nuxtapp
     #build:clean>  docker compose build --pull --no-cache nuxtapp
     #push>         docker compose push nuxtapp
-    image: 0imbn7v6rkw/nuxtapp0
+    image: 0imbn7v6rkw/nuxtapp-min
 
     build:
       context: .

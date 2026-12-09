@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+IMAGE="0imbn7v6rkw/nuxtapp-min"
+NAME="app"
+
+# get image
+docker pull "$IMAGE"
+
+# remove old container if exists
+docker rm -f "$NAME" >/dev/null 2>&1 || true
+
+docker run -d \
+  --name "$NAME" \
+  --env-file ./.env \
+  -e ENV=production \
+  -e NODE_ENV=production \
+  -e NUXT_SITE_ENV=production \
+  -e NITRO_HOST=0.0.0.0 \
+  -e NITRO_PORT=3000 \
+  -p 127.0.0.1:3000:3000 \
+  --restart unless-stopped \
+  --health-cmd 'wget -qO- http://127.0.0.1:3000/healthz >/dev/null || exit 1' \
+  --health-interval 122s \
+  --health-timeout 3s \
+  --health-retries 3 \
+  --health-start-period 10s \
+  "$IMAGE"
