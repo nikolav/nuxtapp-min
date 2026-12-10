@@ -1,0 +1,16 @@
+.route-transition-blur-enter-active,
+.route-transition-blur-leave-active {
+  transition: all var(--app-transition-duration, 0.24s) ease-out;
+}
+
+.route-transition-blur-enter-from,
+.route-transition-blur-leave-to {
+  opacity: 0;
+  filter: blur(0.122rem);
+}
+
+.route-transition-blur-leave-active {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+}

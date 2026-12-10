@@ -1,4 +1,23 @@
+import trimEnd_ from "lodash-es/trimEnd";
+import pick_ from "lodash-es/pick";
+
+import ICONS from "./app/assets/icons-client.json";
+import { displayDefaults } from "./app/assets/breakpoints";
+
 const SSR = false;
+
+const PRODUCTION = [process.env.NODE_ENV].some((e) => "production" === e);
+const defaultLocale = process.env.NUXT_DEFAULT_LOCALE ?? "sr";
+const siteUrl = trimEnd_(
+  PRODUCTION
+    ? process.env.NUXT_PUBLIC_SITE_URL
+    : process.env.NUXT_PUBLIC_SITE_URL_DEV,
+  "/",
+);
+const siteName = process.env.NUXT_PUBLIC_APP_NAME ?? "Nuxt App";
+const siteDescription = process.env.NUXT_PUBLIC_SITE_DESCRIPTION ?? "Nuxt App";
+
+const isHttps = siteUrl.startsWith("https://");
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -30,15 +49,23 @@ export default defineNuxtConfig({
     // typescriptBundlerResolution: true,
   },
 
+  modules: [
+    //
+    "@nuxtjs/i18n",
+    "@vueuse/nuxt",
+    "@pinia/nuxt",
+    "@nuxt/image",
+    "@nuxt/fonts",
+    "nuxt-security",
+    "@nuxtjs/seo",
+    "@nuxt/icon",
+  ],
+
   routeRules: {
-    // // If you have a blog that should be exported as HTML too:
-    // "/blog/**": { prerender: true },
-    // // spa:auth
-    // "/sr/prijava": { ssr: false },
-    // "/sr-cyrl/prijava": { ssr: false },
-    // "/en/login": { ssr: false },
-    // // Never prerender API paths (and they shouldn't exist in a static build anyway)
-    // "/api/**": { ssr: false },
+    "/": { redirect: `/${defaultLocale}` },
+    "/sr": { redirect: "/sr/dobrodosli" },
+    "/sr-cyrl": { redirect: "/sr-cyrl/dobrodosli" },
+    "/en": { redirect: "/en/welcome" },
 
     // Baseline security headers for all routes
     "/**": {
@@ -56,8 +83,8 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: "en" },
-      charset: "utf-8",
+      // htmlAttrs: { lang: defaultLocale },
+      // charset: "utf-8",
       viewport:
         "width=device-width, initial-scale=1.0, shrink-to-fit=no, minimum-scale=1",
       title: "nuxtapp • nikolav.rs",
@@ -71,10 +98,10 @@ export default defineNuxtConfig({
       bodyAttrs: {},
       script: [],
     },
-    // pageTransition: { name: "ROUTE_TRANSITION_BLUR", mode: "in-out" },
-    // layoutTransition: { name: "ROUTE_TRANSITION_BLUR" },
+    pageTransition: { name: "route-transition-blur", mode: "in-out" },
+    layoutTransition: { name: "route-transition-blur" },
   },
-  css: ["~/assets/styles/app.scss"],
+  css: ["~/assets/styles/app.scss", "~/assets/styles/tailwind.css"],
 
   runtimeConfig: {
     // Server-only (overridden by NUXT_* env vars at runtime)
@@ -86,6 +113,7 @@ export default defineNuxtConfig({
       appName: "nuxtapp",
       appUrl: "http://localhost:3000",
       apiBase: "/api",
+      siteSeoImage: process.env.NUXT_SITE_SEO_IMAGE,
     },
   },
 
@@ -110,4 +138,218 @@ export default defineNuxtConfig({
 
     prerenderErrorPages: true,
   },
+
+  // Router config (Vue Router options)
+  router: {
+    options: { scrollBehaviorType: "smooth" },
+  },
+
+  i18n: {
+    defaultLocale,
+    strategy: "prefix",
+    baseUrl: siteUrl,
+    customRoutes: "meta",
+
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "i18n_redirected",
+      cookieCrossOrigin: true,
+      redirectOn: "root",
+      fallbackLocale: "en",
+    },
+
+    // https://i18n.nuxtjs.org/docs/api/options#skipsettinglocaleonnavigate
+    skipSettingLocaleOnNavigate: true,
+
+    locales: [
+      // example RTL:
+      // { code: 'ar', language: 'ar-EG', file: 'ar.json', dir: 'rtl', name: 'العربية' },
+      {
+        code: "sr",
+        iso: "sr-RS",
+        name: "Srpski",
+        language: "sr-Latn-RS",
+        file: "sr.json",
+      },
+      {
+        code: "sr-cyrl",
+        iso: "sr-Cyrl-RS",
+        name: "Српски",
+        language: "sr-Cyrl-RS",
+        file: "sr-cyrl.json",
+      },
+      {
+        code: "en",
+        iso: "en-US",
+        name: "English",
+        language: "en-US",
+        file: "en.json",
+      },
+    ],
+  },
+
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
+    },
+  },
+
+  image: {
+    dir: "assets/images",
+    quality: 99,
+    domains: [],
+    presets: {},
+    screens: pick_(displayDefaults.thresholds, ["sm", "md", "lg", "xl", "2xl"]),
+  },
+
+  //  #https://fonts.nuxt.com/get-started/configuration
+  fonts: {
+    // only use google fonts (avoids unnecessary local/other provider lookups)
+    provider: "google",
+
+    defaults: {
+      weights: [400, 600, 700],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext", "cyrillic"],
+      preload: false,
+    },
+
+    priority: ["local", "google"],
+
+    families: [
+      {
+        name: "Open Sans",
+        // Set global: true only if you reference "Open Sans" outside static CSS
+        // (e.g., dynamically in JS/inline styles) and want @font-face emitted anyway
+        global: true,
+      },
+      // { name: "Inter" },
+    ],
+  },
+
+  // nuxt-security (headers + security policies)
+  security: {
+    // keep off unless needed; sri can conflict with dynamic chunks/cdns
+    sri: false,
+
+    // built-in xss validator html-escapes json bodies and can reject valid input with "<"
+    // prefer proper output encoding / dompurify or configure per-route rules instead
+    xssValidator: false,
+
+    headers: {
+      // avoid "require-corp" unless you need cross-origin isolation (sharedarraybuffer);
+      // it commonly blocks third-party images/embeds without corp headers
+      crossOriginEmbedderPolicy: isHttps ? "credentialless" : false,
+      crossOriginOpenerPolicy: isHttps ? "same-origin" : false,
+      crossOriginResourcePolicy: isHttps ? "same-origin" : false,
+
+      // only send hsts over https in production so local http dev is never locked
+      strictTransportSecurity:
+        PRODUCTION && isHttps
+          ? { maxAge: 15552000, includeSubdomains: true, preload: false }
+          : false,
+
+      // enable once domains (scripts, styles, apis, frames, media) are verified
+      contentSecurityPolicy: false,
+    },
+  },
+
+  // @nuxt/icon
+  icon: {
+    componentName: "NuxtIcon",
+    size: "1em",
+
+    customCollections: [
+      {
+        prefix: "local",
+        dir: "./app/assets/icons-local",
+        normalizeIconName: false,
+      },
+    ],
+
+    clientBundle: {
+      // explicitly pre-bundle icons
+      icons: ICONS.clientBundle,
+
+      includeCustomCollections: true,
+
+      // keep disabled to only use explicit entries (false)
+      scan: false,
+
+      // sizeLimitKb: 256,
+    },
+  },
+
+  ////////
+  ////////
+  // @@SEO
+  site: {
+    url: siteUrl,
+    name: siteName,
+    description: siteDescription,
+    trailingSlash: false,
+    indexable: PRODUCTION,
+  },
+  robots: {
+    // Only cache robots.txt in production
+    cacheControl: PRODUCTION ? "max-age=14400, must-revalidate" : false,
+
+    // Block common non-SEO / utility paths in production; block everything in staging/dev
+    groups: PRODUCTION
+      ? [
+          {
+            userAgent: ["*"],
+            allow: ["/"],
+          },
+        ]
+      : [
+          {
+            userAgent: ["*"],
+            disallow: ["/"],
+          },
+        ],
+  },
+  seo: {
+    automaticDefaults: true,
+    automaticOgAndTwitterTags: true,
+    canonicalQueryWhitelist: ["page", "sort", "filter", "q"],
+    redirectToCanonicalSiteUrl: PRODUCTION,
+  },
+  sitemap: {
+    // # Enable only if all routes are static/prerendered (disables runtime sitemap generation);
+    // # trims runtime sitemap overhead
+    zeroRuntime: true,
+
+    // Runtime caching (ignored if zeroRuntime is true)
+    cacheMaxAgeSeconds: PRODUCTION ? 60 * 60 : 0,
+
+    // Automatically adds <lastmod> from file modification/git dates for static pages
+    autoLastmod: true,
+
+    // Exclude private or utility pages (API and _nuxt are already excluded by default)
+    exclude: ["/admin/**"],
+  },
+  schemaOrg: false,
+  ogImage: {
+    enabled: false,
+  },
+  linkChecker: {
+    // // Active in dev & build (enabled by default)
+    // enabled: true,
+
+    // // Audit links during `nuxt build` / `nuxt generate` (great for CI)
+    // runOnBuild: true,
+
+    // // Log broken links as warnings without failing the production build
+    // failOnError: false,
+
+    // Optional: skip links that always return 401/403 or are handled externally
+    excludeLinks: ["/admin/**", "/api/**"],
+  },
+  aiReady: false,
+  skewProtection: false,
+  // @@/SEO
+  /////////
+  /////////
 });
