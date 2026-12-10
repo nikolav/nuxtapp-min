@@ -1,6 +1,5 @@
 import get_ from "lodash-es/get";
 
-import type { TNullish } from "#shared/types";
 import { isPresent } from "#shared/utils/is-present/is-present";
 
 export const configItem = <T = unknown>(path: string, DEFAULT?: T) => {

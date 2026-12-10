@@ -48,7 +48,12 @@ export default defineNuxtConfig({
     // typescriptBundlerResolution: true,
   },
 
-  modules: ["@nuxtjs/i18n", "@vueuse/nuxt", "@pinia/nuxt"],
+  modules: [
+    //
+    "@nuxtjs/i18n",
+    "@vueuse/nuxt",
+    "@pinia/nuxt",
+  ],
 
   prerender: {
     routes: [...routesPrerender],
@@ -96,7 +101,7 @@ export default defineNuxtConfig({
     pageTransition: { name: "route-transition-blur", mode: "in-out" },
     layoutTransition: { name: "route-transition-blur" },
   },
-  css: ["~/assets/styles/app.scss"],
+  css: ["~/assets/styles/app.scss", "~/assets/styles/tailwind.css"],
 
   runtimeConfig: {
     // Server-only (overridden by NUXT_* env vars at runtime)
@@ -170,5 +175,12 @@ export default defineNuxtConfig({
         file: "en.json",
       },
     ],
+  },
+
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
+    },
   },
 });

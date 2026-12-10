@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { FOO } from "#shared/utils";
-
 definePageMeta({
   context: {
     title: "pages.index.title",
@@ -25,8 +23,10 @@ const i18n = useI18n();
 <template>
   <div class="page--index">
     <AppNavLineSimple />
-    <h2>page:index</h2>
-    <p>{{ $t("hello") }}</p>
+    <h2 class="dark:t-bg-black dark:t-text-white">page:index</h2>
+    <AppBoxBase>
+      {{ $t("hello") }}
+    </AppBoxBase>
     <div class="c1">
       <button @click="i18n.setLocale('sr')">sr</button>
       <button @click="i18n.setLocale('sr-cyrl')">sr-cyrl</button>
