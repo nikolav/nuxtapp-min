@@ -1,6 +1,8 @@
 import trimEnd_ from "lodash-es/trimEnd";
+import pick_ from "lodash-es/pick";
 
 import ROUTES from "./app/assets/routes-prerender.json";
+import { displayDefaults } from "./app/assets/breakpoints";
 
 const SSR = true;
 
@@ -53,6 +55,7 @@ export default defineNuxtConfig({
     "@nuxtjs/i18n",
     "@vueuse/nuxt",
     "@pinia/nuxt",
+    "@nuxt/image",
   ],
 
   prerender: {
@@ -182,5 +185,13 @@ export default defineNuxtConfig({
       tailwindcss: {},
       autoprefixer: {},
     },
+  },
+
+  image: {
+    dir: "assets/images",
+    quality: 99,
+    domains: [],
+    presets: {},
+    screens: pick_(displayDefaults.thresholds, ["sm", "md", "lg", "xl", "2xl"]),
   },
 });

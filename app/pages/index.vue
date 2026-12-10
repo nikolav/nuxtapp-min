@@ -32,11 +32,6 @@ const i18n = useI18n();
       <button @click="i18n.setLocale('sr-cyrl')">sr-cyrl</button>
       <button @click="i18n.setLocale('en')">en</button>
     </div>
-    <div>
-      <small>
-        <pre>FOO: [{{ FOO }}]</pre>
-      </small>
-    </div>
   </div>
 </template>
 
