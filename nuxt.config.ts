@@ -31,6 +31,7 @@ export default defineNuxtConfig({
   $production: {
     nitro: {
       compressPublicAssets: true,
+      noExternals: true,
     },
   },
 
@@ -104,7 +105,10 @@ export default defineNuxtConfig({
         { name: "theme-color", content: "#fafafa" },
         { name: "format-detection", content: "telephone=no" },
       ],
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      link: [
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "stylesheet", href: "/app-layers.css" },
+      ],
       bodyAttrs: {},
       script: [],
     },
