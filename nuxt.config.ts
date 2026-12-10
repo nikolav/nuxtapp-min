@@ -56,6 +56,7 @@ export default defineNuxtConfig({
     "@vueuse/nuxt",
     "@pinia/nuxt",
     "@nuxt/image",
+    "@nuxt/fonts",
   ],
 
   prerender: {
@@ -193,5 +194,30 @@ export default defineNuxtConfig({
     domains: [],
     presets: {},
     screens: pick_(displayDefaults.thresholds, ["sm", "md", "lg", "xl", "2xl"]),
+  },
+
+  //  #https://fonts.nuxt.com/get-started/configuration
+  fonts: {
+    // only use google fonts (avoids unnecessary local/other provider lookups)
+    provider: "google",
+
+    defaults: {
+      weights: [400, 600, 700],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext", "cyrillic"],
+      preload: false,
+    },
+
+    priority: ["local", "google"],
+
+    families: [
+      {
+        name: "Open Sans",
+        // Set global: true only if you reference "Open Sans" outside static CSS
+        // (e.g., dynamically in JS/inline styles) and want @font-face emitted anyway
+        global: true,
+      },
+      // { name: "Inter" },
+    ],
   },
 });

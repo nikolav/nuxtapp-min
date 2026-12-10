@@ -24,6 +24,10 @@ const i18n = useI18n();
   <div class="page--index">
     <AppNavLineSimple />
     <h2 class="dark:t-bg-black dark:t-text-white">page:index</h2>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias numquam
+      cum neque.
+    </p>
     <AppBoxBase>
       {{ $t("hello") }}
     </AppBoxBase>
