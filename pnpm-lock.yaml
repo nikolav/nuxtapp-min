@@ -8,14 +8,6 @@ importers:
 
   .:
     dependencies:
-<<<<<<< HEAD
-      graphql:
-        specifier: ^17.1.0
-        version: 17.1.0
-      graphql-yoga:
-        specifier: ^6.2.0
-        version: 6.2.0(graphql@17.1.0)
-=======
       '@nuxt/fonts':
         specifier: ^1.2.2
         version: 1.2.2(@babel/parser@7.29.18)(@nuxt/schema@4.7.1)(cac@7.1.1)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.155.0)(postcss@8.5.34)(rolldown@1.4.0)(rollup@4.70.1)(srvx@1.0.8)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
@@ -43,10 +35,15 @@ importers:
       '@vueuse/rxjs':
         specifier: ^15.1.0
         version: 15.1.0(rxjs@7.8.2)(vue@3.5.47(typescript@6.0.3))
+      graphql:
+        specifier: ^17.1.0
+        version: 17.1.0
+      graphql-yoga:
+        specifier: ^6.2.0
+        version: 6.2.0(graphql@17.1.0)
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
->>>>>>> main
       nuxt:
         specifier: ^4.7.1
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.17(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.17(supports-color@10.2.2)))(@oxc-project/types@0.161.0)(@parcel/watcher@2.6.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.47)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(oxc-parser@0.155.0)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.4.0)(rollup@4.70.1))(rollup@4.70.1)(sass@1.109.0)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1)
@@ -286,7 +283,9 @@ packages:
   '@dxup/unimport@0.1.2':
     resolution: {integrity: sha512-/B8YJGPzaYq1NbsQmwgP8EZqg40NpTw4ZB3suuI0TplbxKHeK94jeaawLmVhCv+YwUnOpiWEz9U6SeThku/8JQ==}
 
-<<<<<<< HEAD
+  '@emnapi/runtime@1.11.3':
+    resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+
   '@envelop/core@6.0.2':
     resolution: {integrity: sha512-ij63axb9Pq+fpdXWA2JFiV8Kg/GV2oJfbCgv73M+Rih1pdhQBr/fA9ixPpdRuTYqdsTIW1bvRiVQS140Hvz8DA==}
     engines: {node: '>=22.15.0'}
@@ -298,10 +297,6 @@ packages:
   '@envelop/types@6.0.2':
     resolution: {integrity: sha512-KL+uTonR2rFX3kbQnnPjvVGoBHzhZ1wL3I3DBOoj78ZrjKAFHntQH+1ASY0WrFVNjMYubyznKxfqKGZCbAsUsA==}
     engines: {node: '>=22.15.0'}
-=======
-  '@emnapi/runtime@1.11.3':
-    resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
->>>>>>> main
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -459,9 +454,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-<<<<<<< HEAD
   '@fastify/busboy@3.2.7':
     resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
+
+  '@fingerprintjs/botd@2.0.0':
+    resolution: {integrity: sha512-yhuz23NKEcBDTHmGz/ULrXlGnbHenO+xZmVwuBkuqHUkqvaZ5TAA0kAgcRy4Wyo5dIBdkIf57UXX8/c9UlMLJg==}
 
   '@graphql-hive/logger@1.2.0':
     resolution: {integrity: sha512-ebU1EVSPbd44EAGgyu7G9x9MgE7Pr4naR05d3kfQBnPal/Myqhx1AQqwZ8/DmYJn+vDuIeETOW5IAArSxPFgXQ==}
@@ -514,9 +511,6 @@ packages:
   '@graphql-yoga/typed-event-target@4.0.0':
     resolution: {integrity: sha512-kqe6SXPi91qe5Ql3tB4mnD8SGXhplv5E0SpBG7JDzxDPYfxbDSVuxz/RKn0uAVLw4URkSy2P84LiMd88YxCJBQ==}
     engines: {node: '>=22.15.0'}
-=======
-  '@fingerprintjs/botd@2.0.0':
-    resolution: {integrity: sha512-yhuz23NKEcBDTHmGz/ULrXlGnbHenO+xZmVwuBkuqHUkqvaZ5TAA0kAgcRy4Wyo5dIBdkIf57UXX8/c9UlMLJg==}
 
   '@iconify/collections@1.0.775':
     resolution: {integrity: sha512-DGYnEMsnvW4/rjp5MvBrOpDML0Y6YwcRGaa7jTbE0DbK1E5611Oftxe3t9XOb5K5JwZ1zhD8kWhKQ7PJ6Ua+ow==}
@@ -771,7 +765,6 @@ packages:
         optional: true
       vue-i18n:
         optional: true
->>>>>>> main
 
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
@@ -2357,31 +2350,6 @@ packages:
   '@vue/shared@3.5.47':
     resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
 
-<<<<<<< HEAD
-  '@whatwg-node/disposablestack@0.1.0':
-    resolution: {integrity: sha512-ok0A9+D+mdeb3w1GNCpVr+2gVVLRWKo9Ywm/whNsoWSNfNg3jNxS0/wUF6NSUYbfOtFGu2wZgJnLjasbaQEfvA==}
-    engines: {node: '>=22.15.0'}
-
-  '@whatwg-node/events@0.1.2':
-    resolution: {integrity: sha512-ApcWxkrs1WmEMS2CaLLFUEem/49erT3sxIVjpzU5f6zmVcnijtDSrhoK2zVobOIikZJdH63jdAXOrvjf6eOUNQ==}
-    engines: {node: '>=18.0.0'}
-
-  '@whatwg-node/fetch@0.12.1':
-    resolution: {integrity: sha512-MjSXerFVxhWwPXZMNp4b4Q3WZMEIqzinHVWuH5tF2LNGy4hHypqPJCNpaR6bEZbaGdlH+r5dRAmQ8bxowcetjQ==}
-    engines: {node: '>=22.15.0'}
-
-  '@whatwg-node/node-fetch@0.9.4':
-    resolution: {integrity: sha512-7jJAjA1HjBXxcIRU6TriphDFKl2X7JajiYTML85oDkKh7dD92H0eypFhzJaOwfERs0ZFjHIL7EeFHnr9TujMIQ==}
-    engines: {node: '>=22.15.0'}
-
-  '@whatwg-node/promise-helpers@2.0.2':
-    resolution: {integrity: sha512-RKVGTBAuYfObHxUFjlTFmlDndmuXBxkN56yj3z6EQpNpT55R/xaMhTi4+9yXZ5UoDXbKLAsZHCP8ycoWHM/Vdg==}
-    engines: {node: '>=22.15.0'}
-
-  '@whatwg-node/server@0.13.3':
-    resolution: {integrity: sha512-Q5rweDuJ+ExmykRqnAFXv+V/hC6Rk4lQUsgaiYdmxrxBJqAv6isQtq7GgQyzbcS2VL09Ab4hwHyg8yI7QYrM3Q==}
-    engines: {node: '>=22.15.0'}
-=======
   '@vueuse/components@15.1.0':
     resolution: {integrity: sha512-ZZt5aIC/E1Qcbj7gReiHQNBa7MV5aEiGUO75x/gua0NKDYndf7iBDJTIiVmOSBDyDX/RC1CQUz2EXNLcqvLsUw==}
     engines: {node: '>=22'}
@@ -2417,7 +2385,30 @@ packages:
     engines: {node: '>=22'}
     peerDependencies:
       vue: ^3.5.0
->>>>>>> main
+
+  '@whatwg-node/disposablestack@0.1.0':
+    resolution: {integrity: sha512-ok0A9+D+mdeb3w1GNCpVr+2gVVLRWKo9Ywm/whNsoWSNfNg3jNxS0/wUF6NSUYbfOtFGu2wZgJnLjasbaQEfvA==}
+    engines: {node: '>=22.15.0'}
+
+  '@whatwg-node/events@0.1.2':
+    resolution: {integrity: sha512-ApcWxkrs1WmEMS2CaLLFUEem/49erT3sxIVjpzU5f6zmVcnijtDSrhoK2zVobOIikZJdH63jdAXOrvjf6eOUNQ==}
+    engines: {node: '>=18.0.0'}
+
+  '@whatwg-node/fetch@0.12.1':
+    resolution: {integrity: sha512-MjSXerFVxhWwPXZMNp4b4Q3WZMEIqzinHVWuH5tF2LNGy4hHypqPJCNpaR6bEZbaGdlH+r5dRAmQ8bxowcetjQ==}
+    engines: {node: '>=22.15.0'}
+
+  '@whatwg-node/node-fetch@0.9.4':
+    resolution: {integrity: sha512-7jJAjA1HjBXxcIRU6TriphDFKl2X7JajiYTML85oDkKh7dD92H0eypFhzJaOwfERs0ZFjHIL7EeFHnr9TujMIQ==}
+    engines: {node: '>=22.15.0'}
+
+  '@whatwg-node/promise-helpers@2.0.2':
+    resolution: {integrity: sha512-RKVGTBAuYfObHxUFjlTFmlDndmuXBxkN56yj3z6EQpNpT55R/xaMhTi4+9yXZ5UoDXbKLAsZHCP8ycoWHM/Vdg==}
+    engines: {node: '>=22.15.0'}
+
+  '@whatwg-node/server@0.13.3':
+    resolution: {integrity: sha512-Q5rweDuJ+ExmykRqnAFXv+V/hC6Rk4lQUsgaiYdmxrxBJqAv6isQtq7GgQyzbcS2VL09Ab4hwHyg8yI7QYrM3Q==}
+    engines: {node: '>=22.15.0'}
 
   abbrev@3.0.1:
     resolution: {integrity: sha512-AO2ac6pjRB3SJmGJo+v5/aK6Omggp6fsLrs6wN9bd35ulu4cCwaAU9+7ZhXjeqHVkaHThLuzH0nZr0YpCDhygg==}
@@ -3375,13 +3366,11 @@ packages:
     resolution: {integrity: sha512-xvTNwM27EpU+fkLSpo33Pq/nm8m5zNf0aU/hF4W4ZM9RHQjVZa5KTmmXIzEzVsdI09NOUqj0djHhTv96sUowSQ==}
     engines: {node: '>=20.19.0'}
 
-<<<<<<< HEAD
-  lru-cache@10.4.3:
-    resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
-=======
   lodash-es@4.18.1:
     resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
->>>>>>> main
+
+  lru-cache@10.4.3:
+    resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
   lru-cache@11.5.4:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
@@ -4091,8 +4080,8 @@ packages:
     resolution: {integrity: sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==}
     engines: {node: '>=20.0.0'}
 
-  seroval@1.9.0:
-    resolution: {integrity: sha512-i/AC8EzI3LzDwAsFSZagNXviWzaOu3WXm9s740209cC1QMURLgfu0FCDhzgY2M6IExuMgjBJJDvd9IxLL5BSiA==}
+  seroval@1.9.1:
+    resolution: {integrity: sha512-sbu29ChyHTsd9QlGijwu1O89KPToJWudE2rIZAjybMd7jfZv3ZeWG2XUxhmI6JZPQityPb6MI0c6NmfqYuNfKg==}
     engines: {node: '>=20'}
 
   serve-placeholder@2.0.2:
@@ -4271,12 +4260,9 @@ packages:
   tr46@0.0.3:
     resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
 
-<<<<<<< HEAD
-=======
   ts-interface-checker@0.1.13:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
 
->>>>>>> main
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -4999,7 +4985,11 @@ snapshots:
 
   '@dxup/unimport@0.1.2': {}
 
-<<<<<<< HEAD
+  '@emnapi/runtime@1.11.3':
+    dependencies:
+      tslib: 2.9.1
+    optional: true
+
   '@envelop/core@6.0.2':
     dependencies:
       '@envelop/instrumentation': 2.0.1
@@ -5016,12 +5006,6 @@ snapshots:
     dependencies:
       '@whatwg-node/promise-helpers': 2.0.2
       tslib: 2.9.1
-=======
-  '@emnapi/runtime@1.11.3':
-    dependencies:
-      tslib: 2.9.1
-    optional: true
->>>>>>> main
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -5101,8 +5085,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-<<<<<<< HEAD
   '@fastify/busboy@3.2.7': {}
+
+  '@fingerprintjs/botd@2.0.0': {}
 
   '@graphql-hive/logger@1.2.0': {}
 
@@ -5151,8 +5136,6 @@ snapshots:
     dependencies:
       '@repeaterjs/repeater': 3.1.0
       tslib: 2.9.1
-=======
-  '@fingerprintjs/botd@2.0.0': {}
 
   '@iconify/collections@1.0.775':
     dependencies:
@@ -5349,7 +5332,6 @@ snapshots:
       '@intlify/shared': 11.4.27
       vue: 3.5.47(typescript@6.0.3)
       vue-i18n: 11.4.27(vue@3.5.47(typescript@6.0.3))
->>>>>>> main
 
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
@@ -5973,7 +5955,7 @@ snapshots:
       pkg-types: 2.4.0
       postcss: 8.5.34
       rolldown-string: 0.3.1(rolldown@1.4.0)
-      seroval: 1.9.0
+      seroval: 1.9.1
       std-env: 4.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
@@ -7123,40 +7105,6 @@ snapshots:
 
   '@vue/shared@3.5.47': {}
 
-<<<<<<< HEAD
-  '@whatwg-node/disposablestack@0.1.0':
-    dependencies:
-      '@whatwg-node/promise-helpers': 2.0.2
-      tslib: 2.9.1
-
-  '@whatwg-node/events@0.1.2':
-    dependencies:
-      tslib: 2.9.1
-
-  '@whatwg-node/fetch@0.12.1':
-    dependencies:
-      '@whatwg-node/node-fetch': 0.9.4
-      urlpattern-polyfill: 10.1.0
-
-  '@whatwg-node/node-fetch@0.9.4':
-    dependencies:
-      '@fastify/busboy': 3.2.7
-      '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.2
-      tslib: 2.9.1
-
-  '@whatwg-node/promise-helpers@2.0.2':
-    dependencies:
-      tslib: 2.9.1
-
-  '@whatwg-node/server@0.13.3':
-    dependencies:
-      '@envelop/instrumentation': 2.0.1
-      '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/fetch': 0.12.1
-      '@whatwg-node/promise-helpers': 2.0.2
-      tslib: 2.9.1
-=======
   '@vueuse/components@15.1.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))
@@ -7201,7 +7149,39 @@ snapshots:
   '@vueuse/shared@15.1.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
->>>>>>> main
+
+  '@whatwg-node/disposablestack@0.1.0':
+    dependencies:
+      '@whatwg-node/promise-helpers': 2.0.2
+      tslib: 2.9.1
+
+  '@whatwg-node/events@0.1.2':
+    dependencies:
+      tslib: 2.9.1
+
+  '@whatwg-node/fetch@0.12.1':
+    dependencies:
+      '@whatwg-node/node-fetch': 0.9.4
+      urlpattern-polyfill: 10.1.0
+
+  '@whatwg-node/node-fetch@0.9.4':
+    dependencies:
+      '@fastify/busboy': 3.2.7
+      '@whatwg-node/disposablestack': 0.1.0
+      '@whatwg-node/promise-helpers': 2.0.2
+      tslib: 2.9.1
+
+  '@whatwg-node/promise-helpers@2.0.2':
+    dependencies:
+      tslib: 2.9.1
+
+  '@whatwg-node/server@0.13.3':
+    dependencies:
+      '@envelop/instrumentation': 2.0.1
+      '@whatwg-node/disposablestack': 0.1.0
+      '@whatwg-node/fetch': 0.12.1
+      '@whatwg-node/promise-helpers': 2.0.2
+      tslib: 2.9.1
 
   abbrev@3.0.1: {}
 
@@ -8102,11 +8082,9 @@ snapshots:
       pkg-types: 2.4.0
       quansync: 1.0.0
 
-<<<<<<< HEAD
-  lru-cache@10.4.3: {}
-=======
   lodash-es@4.18.1: {}
->>>>>>> main
+
+  lru-cache@10.4.3: {}
 
   lru-cache@11.5.4: {}
 
@@ -9425,7 +9403,7 @@ snapshots:
 
   serialize-javascript@7.1.5: {}
 
-  seroval@1.9.0: {}
+  seroval@1.9.1: {}
 
   serve-placeholder@2.0.2:
     dependencies:
@@ -9662,11 +9640,8 @@ snapshots:
 
   tr46@0.0.3: {}
 
-<<<<<<< HEAD
-=======
   ts-interface-checker@0.1.13: {}
 
->>>>>>> main
   tslib@2.9.1: {}
 
   tsx@4.23.15:
