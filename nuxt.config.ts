@@ -1,6 +1,20 @@
+import trimEnd_ from "lodash-es/trimEnd";
+
 import ROUTES from "./app/assets/routes-prerender.json";
 
 const SSR = true;
+
+const PRODUCTION = [
+  //
+  process.env.NODE_ENV,
+].some((e) => "production" === e);
+const defaultLocale = process.env.NUXT_DEFAULT_LOCALE ?? "sr";
+const siteUrl = trimEnd_(
+  PRODUCTION
+    ? process.env.NUXT_PUBLIC_SITE_URL
+    : process.env.NUXT_PUBLIC_SITE_URL_DEV,
+  "/",
+);
 
 const { prerender: routesPrerender, ignore: routesIgnore } = ROUTES;
 
@@ -34,6 +48,8 @@ export default defineNuxtConfig({
     // typescriptBundlerResolution: true,
   },
 
+  modules: ["@nuxtjs/i18n"],
+
   prerender: {
     routes: [...routesPrerender],
     ignore: [...routesIgnore],
@@ -41,14 +57,10 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // // If you have a blog that should be exported as HTML too:
-    // "/blog/**": { prerender: true },
-    // // spa:auth
-    // "/sr/prijava": { ssr: false },
-    // "/sr-cyrl/prijava": { ssr: false },
-    // "/en/login": { ssr: false },
-    // // Never prerender API paths (and they shouldn't exist in a static build anyway)
-    // "/api/**": { ssr: false },
+    "/": { redirect: `/${defaultLocale}` },
+    "/sr": { redirect: "/sr/dobrodosli" },
+    "/sr-cyrl": { redirect: "/sr-cyrl/dobrodosli" },
+    "/en": { redirect: "/en/welcome" },
 
     // Baseline security headers for all routes
     "/**": {
@@ -81,8 +93,8 @@ export default defineNuxtConfig({
       bodyAttrs: {},
       script: [],
     },
-    // pageTransition: { name: "ROUTE_TRANSITION_BLUR", mode: "in-out" },
-    // layoutTransition: { name: "ROUTE_TRANSITION_BLUR" },
+    pageTransition: { name: "route-transition-blur", mode: "in-out" },
+    layoutTransition: { name: "route-transition-blur" },
   },
   css: ["~/assets/styles/app.scss"],
 
@@ -96,6 +108,7 @@ export default defineNuxtConfig({
       appName: "nuxtapp",
       appUrl: "http://localhost:3000",
       apiBase: "/api",
+      siteSeoImage: process.env.NUXT_SITE_SEO_IMAGE,
     },
   },
 
@@ -113,5 +126,49 @@ export default defineNuxtConfig({
 
     // keep generated route values / metadata
     scanPageMeta: true,
+  },
+
+  i18n: {
+    defaultLocale,
+    strategy: "prefix",
+    baseUrl: siteUrl,
+    customRoutes: "meta",
+
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "i18n_redirected",
+      cookieCrossOrigin: true,
+      redirectOn: "root",
+      fallbackLocale: "en",
+    },
+
+    // https://i18n.nuxtjs.org/docs/api/options#skipsettinglocaleonnavigate
+    skipSettingLocaleOnNavigate: true,
+
+    locales: [
+      // example RTL:
+      // { code: 'ar', language: 'ar-EG', file: 'ar.json', dir: 'rtl', name: 'العربية' },
+      {
+        code: "sr",
+        iso: "sr-RS",
+        name: "Srpski",
+        language: "sr-Latn-RS",
+        file: "sr.json",
+      },
+      {
+        code: "sr-cyrl",
+        iso: "sr-Cyrl-RS",
+        name: "Српски",
+        language: "sr-Cyrl-RS",
+        file: "sr-cyrl.json",
+      },
+      {
+        code: "en",
+        iso: "en-US",
+        name: "English",
+        language: "en-US",
+        file: "en.json",
+      },
+    ],
   },
 });

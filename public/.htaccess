@@ -13,8 +13,8 @@ Options -Indexes -MultiViews
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # # 1. Root redirect to /sr/
-  # RewriteRule ^$ /sr/ [L,R=301]
+  # 1. Root redirect to /sr (use /sr/ if your Nuxt config enforces trailing slashes)
+  RewriteRule ^$ /sr [L,R=301]
 
   # 2. Block directory traversal and sensitive dotfiles/manifests (allow .well-known for SSL)
   RewriteCond %{REQUEST_URI} (\.\./|\.\.\\) [NC,OR]
