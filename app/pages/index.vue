@@ -14,7 +14,10 @@ definePageMeta({
     <h2>page:index</h2>
     <div>
       <small>
-        <pre>FOO: [{{ FOO }}]</pre>
+        <pre>
+          FOO  : [{{ FOO }}]
+          MODE : [SSG]
+        </pre>
       </small>
     </div>
   </div>

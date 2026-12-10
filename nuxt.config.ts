@@ -41,14 +41,13 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // // If you have a blog that should be exported as HTML too:
-    // "/blog/**": { prerender: true },
-    // // spa:auth
-    // "/sr/prijava": { ssr: false },
-    // "/sr-cyrl/prijava": { ssr: false },
-    // "/en/login": { ssr: false },
-    // // Never prerender API paths (and they shouldn't exist in a static build anyway)
-    // "/api/**": { ssr: false },
+    // // Client-only routes (auth / SPA views)
+    // "/sr/prijava": { ssr: false, prerender: false },
+    // "/sr-cyrl/prijava": { ssr: false, prerender: false },
+    // "/en/login": { ssr: false, prerender: false },
+
+    // Exclude API routes from static prerendering
+    "/api/**": { prerender: false },
 
     // Baseline security headers for all routes
     "/**": {
@@ -87,10 +86,6 @@ export default defineNuxtConfig({
   css: ["~/assets/styles/app.scss"],
 
   runtimeConfig: {
-    // Server-only (overridden by NUXT_* env vars at runtime)
-    sessionSecret: "",
-    apiSecret: "",
-
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     public: {
       appName: "nuxtapp",
@@ -100,6 +95,7 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    static: true,
     prerender: {
       failOnError: true,
     },
