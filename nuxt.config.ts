@@ -1,8 +1,4 @@
-import ROUTES from "./app/assets/routes-prerender.json";
-
-const SSR = true;
-
-const { prerender: routesPrerender, ignore: routesIgnore } = ROUTES;
+const SSR = false;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -32,12 +28,6 @@ export default defineNuxtConfig({
 
     // // Keep TS “bundler” resolution mode (better with modern exports)
     // typescriptBundlerResolution: true,
-  },
-
-  prerender: {
-    routes: [...routesPrerender],
-    ignore: [...routesIgnore],
-    crawlLinks: true,
   },
 
   routeRules: {
@@ -100,8 +90,12 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    prerender: {
-      failOnError: true,
+    preset: "static",
+  },
+
+  hooks: {
+    "prerender:routes": async (cx) => {
+      cx.routes.clear();
     },
   },
 
@@ -113,5 +107,7 @@ export default defineNuxtConfig({
 
     // keep generated route values / metadata
     scanPageMeta: true,
+
+    prerenderErrorPages: true,
   },
 });

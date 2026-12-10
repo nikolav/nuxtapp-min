@@ -1,0 +1,28 @@
+<div class="spa-loader" role="status" aria-label="Loading application">
+  <div class="spa-spinner"></div>
+</div>
+
+<style>
+  .spa-loader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #fafafa;
+  }
+
+  .spa-spinner {
+    width: 28px;
+    height: 28px;
+    border: 2.5px solid #e5e5e5;
+    border-top-color: #171717;
+    border-radius: 50%;
+    animation: spa-spin 0.7s linear infinite;
+  }
+
+  @keyframes spa-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
