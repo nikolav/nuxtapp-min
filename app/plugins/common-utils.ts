@@ -1,3 +1,5 @@
+import get from "lodash-es/get";
+
 import { configItem } from "#shared/utils/config-item/config-item";
 
 export default defineNuxtPlugin({
@@ -7,6 +9,10 @@ export default defineNuxtPlugin({
     return {
       provide: {
         $: {
+          // lodash
+          get,
+
+          // local
           config: configItem,
         },
       },

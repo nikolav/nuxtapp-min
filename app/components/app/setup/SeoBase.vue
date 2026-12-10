@@ -1,16 +1,14 @@
-<script setup lang="ts">
-import get_ from "lodash-es/get";
-
+<script lang="ts" setup>
 const { $$ } = useNuxtApp();
 const route = useRoute();
 const seoLocaleHead = useLocaleHead();
 const { t } = useI18n();
 
 const title = computed(() =>
-  t(String(get_(route.meta, "context.title", "#TBD"))),
+  t(String($$.get(route.meta, "context.title", "#TBD"))),
 );
 const description = computed(() =>
-  t(String(get_(route.meta, "context.description", "#TBD"))),
+  t(String($$.get(route.meta, "context.description", "#TBD"))),
 );
 
 useHead(() => ({
