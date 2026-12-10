@@ -17,8 +17,10 @@ const siteUrl = trimEnd_(
     : process.env.NUXT_PUBLIC_SITE_URL_DEV,
   "/",
 );
-const isHttps = siteUrl.startsWith("https://");
+const siteName = process.env.NUXT_PUBLIC_APP_NAME ?? "Nuxt App";
+const siteDescription = process.env.NUXT_PUBLIC_SITE_DESCRIPTION ?? "Nuxt App";
 
+const isHttps = siteUrl.startsWith("https://");
 const { prerender: routesPrerender, ignore: routesIgnore } = ROUTES;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -59,6 +61,7 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@nuxt/fonts",
     "nuxt-security",
+    "@nuxtjs/seo",
   ],
 
   prerender: {
@@ -89,8 +92,8 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: "en" },
-      charset: "utf-8",
+      // htmlAttrs: { lang: defaultLocale },
+      // charset: "utf-8",
       viewport:
         "width=device-width, initial-scale=1.0, shrink-to-fit=no, minimum-scale=1",
       title: "nuxtapp • nikolav.rs",
@@ -249,4 +252,74 @@ export default defineNuxtConfig({
       contentSecurityPolicy: false,
     },
   },
+
+  ////////
+  // @@SEO
+  site: {
+    url: siteUrl,
+    name: siteName,
+    description: siteDescription,
+    trailingSlash: false,
+    indexable: PRODUCTION,
+  },
+  robots: {
+    // Only cache robots.txt in production
+    cacheControl: PRODUCTION ? "max-age=14400, must-revalidate" : false,
+
+    // Block common non-SEO / utility paths in production; block everything in staging/dev
+    groups: PRODUCTION
+      ? [
+          {
+            userAgent: ["*"],
+            allow: ["/"],
+          },
+        ]
+      : [
+          {
+            userAgent: ["*"],
+            disallow: ["/"],
+          },
+        ],
+  },
+  seo: {
+    automaticDefaults: true,
+    automaticOgAndTwitterTags: true,
+    canonicalQueryWhitelist: ["page", "sort", "filter", "q"],
+    redirectToCanonicalSiteUrl: PRODUCTION,
+  },
+  sitemap: {
+    // # Enable only if all routes are static/prerendered (disables runtime sitemap generation);
+    // # trims runtime sitemap overhead
+    zeroRuntime: true,
+
+    // Runtime caching (ignored if zeroRuntime is true)
+    cacheMaxAgeSeconds: PRODUCTION ? 60 * 60 : 0,
+
+    // Automatically adds <lastmod> from file modification/git dates for static pages
+    autoLastmod: true,
+
+    // Exclude private or utility pages (API and _nuxt are already excluded by default)
+    exclude: ["/admin/**"],
+  },
+  schemaOrg: false,
+  ogImage: {
+    enabled: false,
+  },
+  linkChecker: {
+    // // Active in dev & build (enabled by default)
+    // enabled: true,
+
+    // // Audit links during `nuxt build` / `nuxt generate` (great for CI)
+    // runOnBuild: true,
+
+    // // Log broken links as warnings without failing the production build
+    // failOnError: false,
+
+    // Optional: skip links that always return 401/403 or are handled externally
+    excludeLinks: ["/admin/**", "/api/**"],
+  },
+  aiReady: false,
+  skewProtection: false,
+  // @@/SEO
+  /////////
 });

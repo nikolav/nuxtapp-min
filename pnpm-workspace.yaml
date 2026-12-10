@@ -14,3 +14,11 @@ allowBuilds:
 #     - current
 #     - x64
 #     - arm64
+
+peerDependencyRules:
+  allowedVersions:
+    "nuxt-og-image>tailwindcss": "3"
+
+permissions:
+  "@nuxtjs/seo":
+    skills: true
