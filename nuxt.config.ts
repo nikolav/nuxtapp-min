@@ -17,6 +17,7 @@ const siteUrl = trimEnd_(
     : process.env.NUXT_PUBLIC_SITE_URL_DEV,
   "/",
 );
+const isHttps = siteUrl.startsWith("https://");
 
 const { prerender: routesPrerender, ignore: routesIgnore } = ROUTES;
 
@@ -57,6 +58,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@nuxt/image",
     "@nuxt/fonts",
+    "nuxt-security",
   ],
 
   prerender: {
@@ -219,5 +221,32 @@ export default defineNuxtConfig({
       },
       // { name: "Inter" },
     ],
+  },
+
+  // nuxt-security (headers + security policies)
+  security: {
+    // keep off unless needed; sri can conflict with dynamic chunks/cdns
+    sri: false,
+
+    // built-in xss validator html-escapes json bodies and can reject valid input with "<"
+    // prefer proper output encoding / dompurify or configure per-route rules instead
+    xssValidator: false,
+
+    headers: {
+      // avoid "require-corp" unless you need cross-origin isolation (sharedarraybuffer);
+      // it commonly blocks third-party images/embeds without corp headers
+      crossOriginEmbedderPolicy: isHttps ? "credentialless" : false,
+      crossOriginOpenerPolicy: isHttps ? "same-origin" : false,
+      crossOriginResourcePolicy: isHttps ? "same-origin" : false,
+
+      // only send hsts over https in production so local http dev is never locked
+      strictTransportSecurity:
+        PRODUCTION && isHttps
+          ? { maxAge: 15552000, includeSubdomains: true, preload: false }
+          : false,
+
+      // enable once domains (scripts, styles, apis, frames, media) are verified
+      contentSecurityPolicy: false,
+    },
   },
 });
