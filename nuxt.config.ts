@@ -1,6 +1,7 @@
 import trimEnd_ from "lodash-es/trimEnd";
 import pick_ from "lodash-es/pick";
 
+import ICONS from "./app/assets/icons-client.json";
 import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
 
@@ -62,6 +63,7 @@ export default defineNuxtConfig({
     "@nuxt/fonts",
     "nuxt-security",
     "@nuxtjs/seo",
+    "@nuxt/icon",
   ],
 
   prerender: {
@@ -258,6 +260,33 @@ export default defineNuxtConfig({
     },
   },
 
+  // @nuxt/icon
+  icon: {
+    componentName: "NuxtIcon",
+    size: "1em",
+
+    customCollections: [
+      {
+        prefix: "local",
+        dir: "./app/assets/icons-local",
+        normalizeIconName: false,
+      },
+    ],
+
+    clientBundle: {
+      // explicitly pre-bundle icons
+      icons: ICONS.clientBundle,
+
+      includeCustomCollections: true,
+
+      // keep disabled to only use explicit entries (false)
+      scan: false,
+
+      // sizeLimitKb: 256,
+    },
+  },
+
+  ////////
   ////////
   // @@SEO
   site: {
@@ -326,5 +355,6 @@ export default defineNuxtConfig({
   aiReady: false,
   skewProtection: false,
   // @@/SEO
+  /////////
   /////////
 });
