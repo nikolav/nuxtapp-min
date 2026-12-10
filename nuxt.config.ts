@@ -34,6 +34,8 @@ export default defineNuxtConfig({
     // typescriptBundlerResolution: true,
   },
 
+  modules: [],
+
   prerender: {
     routes: [...routesPrerender],
     ignore: [...routesIgnore],
