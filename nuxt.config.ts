@@ -4,21 +4,19 @@ import pick_ from "lodash-es/pick";
 import ICONS from "./app/assets/icons-client.json";
 import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
+import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
 
-const SSR = true;
+const SSR = parseBoolean(process.env.NUXT_PUBLIC_SSR);
+const PRODUCTION = [process.env.NODE_ENV].some((e) => "production" === e);
 
-const PRODUCTION = [
-  //
-  process.env.NODE_ENV,
-].some((e) => "production" === e);
-const defaultLocale = process.env.NUXT_DEFAULT_LOCALE ?? "sr";
+const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
 const siteUrl = trimEnd_(
   PRODUCTION
     ? process.env.NUXT_PUBLIC_SITE_URL
     : process.env.NUXT_PUBLIC_SITE_URL_DEV,
   "/",
 );
-const siteName = process.env.NUXT_PUBLIC_APP_NAME ?? "Nuxt App";
+const siteName = process.env.NUXT_PUBLIC_SITE_NAME ?? "Nuxt App";
 const siteDescription = process.env.NUXT_PUBLIC_SITE_DESCRIPTION ?? "Nuxt App";
 
 const isHttps = siteUrl.startsWith("https://");
@@ -94,8 +92,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      // htmlAttrs: { lang: defaultLocale },
-      // charset: "utf-8",
       viewport:
         "width=device-width, initial-scale=1.0, shrink-to-fit=no, minimum-scale=1",
       title: "nuxtapp • nikolav.rs",
@@ -121,10 +117,13 @@ export default defineNuxtConfig({
 
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     public: {
-      appName: "nuxtapp",
-      appUrl: "http://localhost:3000",
-      apiBase: "/api",
-      siteSeoImage: process.env.NUXT_SITE_SEO_IMAGE,
+      ssr: SSR,
+      defaultLocale,
+      siteUrl,
+      siteName,
+      siteDescription,
+      apiBase: process.env.NUXT_PUBLIC_API_BASE,
+      siteSeoImage: process.env.NUXT_PUBLIC_SITE_SEO_IMAGE,
     },
   },
 
@@ -167,8 +166,6 @@ export default defineNuxtConfig({
     skipSettingLocaleOnNavigate: true,
 
     locales: [
-      // example RTL:
-      // { code: 'ar', language: 'ar-EG', file: 'ar.json', dir: 'rtl', name: 'العربية' },
       {
         code: "sr",
         iso: "sr-RS",
@@ -202,10 +199,16 @@ export default defineNuxtConfig({
 
   image: {
     dir: "assets/images",
-    quality: 99,
+    quality: 100,
     domains: [],
     presets: {},
-    screens: pick_(displayDefaults.thresholds, ["sm", "md", "lg", "xl", "2xl"]),
+    screens: pick_(displayDefaults?.thresholds ?? {}, [
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "2xl",
+    ]),
   },
 
   //  #https://fonts.nuxt.com/get-started/configuration
