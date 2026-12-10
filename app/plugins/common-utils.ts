@@ -5,6 +5,7 @@ import { configItem } from "#shared/utils/config-item/config-item";
 import { onDebug } from "#shared/utils/on-debug/on-debug";
 import { isPresent } from "#shared/utils/is-present/is-present";
 import { isNumeric } from "#shared/utils/is-numeric/is-numeric";
+import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
 
 export default defineNuxtPlugin({
   enforce: "pre",
@@ -18,6 +19,7 @@ export default defineNuxtPlugin({
           get,
 
           // local
+          parseBoolean,
           isNumeric,
           isPresent,
           onDebug,
