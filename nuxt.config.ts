@@ -142,6 +142,11 @@ export default defineNuxtConfig({
     scanPageMeta: true,
   },
 
+  // Router config (Vue Router options)
+  router: {
+    options: { scrollBehaviorType: "smooth" },
+  },
+
   i18n: {
     defaultLocale,
     strategy: "prefix",
