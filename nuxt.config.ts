@@ -48,7 +48,7 @@ export default defineNuxtConfig({
     // typescriptBundlerResolution: true,
   },
 
-  modules: ["@nuxtjs/i18n"],
+  modules: ["@nuxtjs/i18n", "@vueuse/nuxt", "@pinia/nuxt"],
 
   prerender: {
     routes: [...routesPrerender],
