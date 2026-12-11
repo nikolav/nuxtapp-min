@@ -1,5 +1,7 @@
 export default defineAppConfig({
-  FOO: "BAR",
+  ui: {
+    DEFAULT_TRANSITION: "app-transition-slide-y-r",
+  },
 
   key: {
     KEY_LOCALE_SAVED: "KEY_LOCALE_SAVED:2b2e3b7e-cc5a-5cb5-88c7-e8dcf5617cd9",

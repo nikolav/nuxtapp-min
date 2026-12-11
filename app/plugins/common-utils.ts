@@ -18,6 +18,11 @@ export default defineNuxtPlugin({
           isString,
           get,
 
+          //
+          core: {
+            cp: Object.assign.bind(Object),
+          },
+
           // local
           parseBoolean,
           isNumeric,

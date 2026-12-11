@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useToggleFlag } from "~/composables/state/use-toggle-flag";
+
 definePageMeta({
   context: {
     title: "pages.index.title",
@@ -16,6 +18,8 @@ definePageMeta({
 });
 
 const i18n = useI18n();
+
+const toggle = useToggleFlag();
 
 // @@eos
 </script>
@@ -35,5 +39,11 @@ const i18n = useI18n();
       <VBtn @click="i18n.setLocale('sr-cyrl')">sr-cyrl</VBtn>
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
+    <AppBoxBase>
+      <VBtn @click="toggle">ok</VBtn>
+    </AppBoxBase>
+    <AppOverlayScreen v-model="toggle.isActive.value">
+      <VBtn @click="toggle.off">close</VBtn>
+    </AppOverlayScreen>
   </AppBoxPageWrap>
 </template>
