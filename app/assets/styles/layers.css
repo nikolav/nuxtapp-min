@@ -1,0 +1,21 @@
+@layer  app-base,
+        vuetify-core,
+        vuetify-components,
+        vuetify-overrides,
+        vuetify-utilities,
+        theme,
+        components,
+        utilities,
+        vuetify-final;
+
+@layer vuetify-core {
+  @layer reset, base;
+}
+
+@layer vuetify-utilities {
+  @layer theme-base, typography, helpers, theme-background, theme-foreground;
+}
+
+@layer vuetify-final {
+  @layer transitions, trumps;
+}
