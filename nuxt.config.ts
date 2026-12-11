@@ -32,6 +32,7 @@ export default defineNuxtConfig({
   $production: {
     nitro: {
       compressPublicAssets: true,
+      noExternals: true,
     },
   },
 
