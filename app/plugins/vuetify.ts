@@ -115,7 +115,8 @@ export default defineNuxtPlugin({
       },
 
       locale: {
-        locale: nuxtApp.vueApp.$nuxt.$i18n.locale.value || defaultLocale,
+        // locale: nuxtApp.vueApp.$nuxt.$i18n.locale.value || defaultLocale,
+        locale: nuxtApp.$i18n.locale.value || defaultLocale,
         fallback: "en",
         messages: { sr: srLatn, "sr-cyrl": srCyrl, en },
       },
