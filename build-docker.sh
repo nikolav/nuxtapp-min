@@ -5,19 +5,15 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 export MSYS2_ARG_CONV_EXCL="*"
 
-NODE_IMAGE="node:22.24.0"
-NODE_MODULES_VOL="nuxt_node_modules_onpbrbjyuao"
-PNPM_STORE_VOL="nuxt_pnpm_store_onpbrbjyuao"
-
 docker run --rm --init \
   -e CI=true \
-  -e NUXT_TELEMETRY_DISABLED=1 \
+  -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
   -e NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" \
   -w /app \
   -v "$(pwd):/app" \
-  -v "${NODE_MODULES_VOL}:/app/node_modules" \
-  -v "${PNPM_STORE_VOL}:/root/.local/share/pnpm/store" \
-  "$NODE_IMAGE" \
+  -v nuxt_node_modules_xwkmfuozp5:/app/node_modules \
+  -v nuxt_pnpm_store_xwkmfuozp5:/root/.local/share/pnpm/store \
+  node:22.24.0 \
   bash -c '
     set -euo pipefail
     corepack enable
@@ -28,7 +24,5 @@ docker run --rm --init \
     else
       pnpm install
     fi
-
-    pnpm postinstall
     pnpm build
   '
