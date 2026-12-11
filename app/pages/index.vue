@@ -23,12 +23,10 @@ const i18n = useI18n();
 <template>
   <div class="page--index">
     <AppNavLineSimple />
-    <h2>page:index</h2>
-    <p class="t:text-red-500">
+    <h2>
       <IconX class="t:text-sky-500 t:dark:text-red-500" icon="$complete" />
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias numquam
-      cum neque.
-    </p>
+      <span class="t:text-v-success t:bg-v-on-success"> page:index </span>
+    </h2>
     <AppBoxBase class="t:font-app-comic t:text-xl text-center">
       {{ $t("hello") }}
     </AppBoxBase>
