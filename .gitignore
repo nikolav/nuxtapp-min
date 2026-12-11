@@ -87,3 +87,4 @@ $RECYCLE.BIN/
 output-log.txt
 scp-config.sh
 vars.env.ts
+temp.*

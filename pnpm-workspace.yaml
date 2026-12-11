@@ -1,6 +1,24 @@
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
-fetchMinSpeedKiBps: 5
-fetchWarnTimeoutMs: 20000
-fetchTimeout: 120000
+
+# packages:
+#   - '.'
+
+# supportedArchitectures:
+#   os:
+#     - current
+#     - linux
+#     - darwin
+#   cpu:
+#     - current
+#     - x64
+#     - arm64
+
+peerDependencyRules:
+  allowedVersions:
+    "nuxt-og-image>tailwindcss": "3"
+
+permissions:
+  "@nuxtjs/seo":
+    skills: true

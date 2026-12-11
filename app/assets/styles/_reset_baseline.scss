@@ -1,84 +1,80 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-}
-
-ul[role="list"],
-ol[role="list"] {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-a:not([class]) {
-  text-decoration-skip-ink: auto;
-}
-
-img,
-picture,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-code,
-pre,
-kbd,
-samp {
-  font-family: monospace, monospace;
-  font-size: 1em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:focus-within {
-    scroll-behavior: auto;
-  }
-
+@layer app-base {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    box-sizing: border-box;
   }
-}
 
-::-moz-selection {
-  background: #b3d4fc;
-  color: #000;
-  text-shadow: none;
-}
-::selection {
-  background: #b3d4fc;
-  color: #000;
-  text-shadow: none;
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 
-:root.theme-dark ::-moz-selection {
-  background: rgba(59, 130, 246, 0.45);
-  color: #ffffff;
-  text-shadow: none;
-}
-:root.theme-dark ::selection {
-  background: rgba(59, 130, 246, 0.45);
-  color: #ffffff;
-  text-shadow: none;
+  body {
+    margin: 0;
+    font-family: var(--app-ff-base, inherit);
+  }
+
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  a:not([class]) {
+    text-decoration-skip-ink: auto;
+  }
+
+  img,
+  picture,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  svg {
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--app-ff-mono, monospace);
+    font-size: 1em;
+  }
+
+  ::-moz-selection {
+    background: #b3d4fc;
+    color: #000;
+    text-shadow: none;
+  }
+
+  ::selection {
+    background: #b3d4fc;
+    color: #000;
+    text-shadow: none;
+  }
+
+  :is(:root.app-theme-dark, .app-theme-dark) ::-moz-selection {
+    background: rgba(59, 130, 246, 0.45);
+    color: #ffffff;
+    text-shadow: none;
+  }
+
+  :is(:root.app-theme-dark, .app-theme-dark) ::selection {
+    background: rgba(59, 130, 246, 0.45);
+    color: #ffffff;
+    text-shadow: none;
+  }
 }

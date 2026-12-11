@@ -1,0 +1,34 @@
+@theme inline {
+  --color-v-primary: rgb(var(--v-theme-primary));
+  --color-v-primary-variant: rgb(var(--v-theme-primary-variant));
+  --color-v-secondary: rgb(var(--v-theme-secondary));
+  --color-v-accent: rgb(var(--v-theme-accent));
+  --color-v-ui: rgb(var(--v-theme-ui));
+
+  --color-v-background: rgb(var(--v-theme-background));
+  --color-v-surface: rgb(var(--v-theme-surface));
+  --color-v-surface-variant: rgb(var(--v-theme-surface-variant));
+  --color-v-surface-bright: rgb(var(--v-theme-surface-bright));
+  --color-v-surface-light: rgb(var(--v-theme-surface-light));
+
+  --color-v-success: rgb(var(--v-theme-success));
+  --color-v-error: rgb(var(--v-theme-error));
+  --color-v-warning: rgb(var(--v-theme-warning));
+  --color-v-info: rgb(var(--v-theme-info));
+
+  --color-v-on-primary: rgb(var(--v-theme-on-primary));
+  --color-v-on-primary-variant: rgb(var(--v-theme-on-primary-variant));
+  --color-v-on-secondary: rgb(var(--v-theme-on-secondary));
+  --color-v-on-accent: rgb(var(--v-theme-on-accent));
+  --color-v-on-ui: rgb(var(--v-theme-on-ui));
+
+  --color-v-on-success: rgb(var(--v-theme-on-success));
+  --color-v-on-error: rgb(var(--v-theme-on-error));
+  --color-v-on-warning: rgb(var(--v-theme-on-warning));
+  --color-v-on-info: rgb(var(--v-theme-on-info));
+
+  --color-v-on-background: rgb(var(--v-theme-on-background));
+  --color-v-on-surface: rgb(var(--v-theme-on-surface));
+
+  --color-v-outline: rgb(var(--v-theme-outline));
+}

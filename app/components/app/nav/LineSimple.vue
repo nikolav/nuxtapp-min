@@ -1,8 +1,8 @@
 <template>
   <div class="component--AppNavLineSimple">
     <div class="flex items-center justify-center gap-sm">
-      <NuxtLink :to="{ name: 'index' }">home</NuxtLink>
-      <NuxtLink :to="{ name: 'about' }">about</NuxtLink>
+      <NuxtLinkLocale :to="{ name: 'index' }">home</NuxtLinkLocale>
+      <NuxtLinkLocale :to="{ name: 'about' }">about</NuxtLinkLocale>
     </div>
     <hr />
   </div>
