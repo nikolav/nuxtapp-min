@@ -28,7 +28,7 @@ const decorative = computed(() => !props.label);
     :aria-hidden="decorative ? 'true' : undefined"
     :aria-label="props.label"
     :role="props.label ? 'img' : undefined"
-    class="t-inline-block t-shrink-0 t-align-middle"
+    class="t:inline-block t:shrink-0 t:align-middle"
   >
     <use :href />
   </svg>
