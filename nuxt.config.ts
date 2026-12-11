@@ -127,10 +127,6 @@ export default defineNuxtConfig({
   ],
 
   runtimeConfig: {
-    // Server-only (overridden by NUXT_* env vars at runtime)
-    sessionSecret: "",
-    apiSecret: "",
-
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     public: {
       ssr: SSR,
@@ -144,6 +140,7 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    static: true,
     prerender: {
       failOnError: true,
     },

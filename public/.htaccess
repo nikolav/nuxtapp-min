@@ -9,6 +9,7 @@
 
 DirectoryIndex index.html index.php
 Options -Indexes -MultiViews
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -24,10 +25,10 @@ Options -Indexes -MultiViews
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
   RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock)$ - [F,L]
 
-  # 3. Block source maps in _nuxt/
+  # 2. Block source maps in _nuxt/
   RewriteRule ^_nuxt/.*\.map$ - [F,L]
 
-  # 4. Block known scanners and spam referers
+  # 3. Block known scanners and spam referers
   RewriteCond %{HTTP_USER_AGENT} (cms-checker|palto-alto|palo-alto|headlesschrome|headless-chrome|gort|netcraftsurvey) [NC,OR]
   RewriteCond %{HTTP_USER_AGENT} ^\s*$ [OR]
   RewriteCond %{HTTP_USER_AGENT} ^-$
@@ -42,33 +43,28 @@ Options -Indexes -MultiViews
   RewriteCond %{HTTP_REFERER} ^.*(porn|sex|xxx|casino|gambling|viagra|poker|betting|drugs).*$ [NC]
   RewriteRule .* - [F,L]
 
-  # 5. Block WordPress probe paths
+  # 4. Block WordPress probe paths
   RewriteRule ^wp-(admin|content|includes)/ - [R=404,L]
   RewriteRule ^wp-.*\.php$ - [R=404,L]
 
-  # 6. Serve existing files (including .php and _nuxt/* assets) and directories directly
+  # 5. Serve existing files (including .php and _nuxt/* assets) and directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 7. Serve prerendered /path/index.html if present
+  # 6. Serve prerendered /path/index.html if present
   RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(.+?)/?$ /$1/index.html [L]
 
-  # 8. Serve prerendered /path.html if present
+  # 7. Serve prerendered /path.html if present
   RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+?)/?$ /$1.html [L]
 
-  # 9. Un-prerendered language route (e.g. /sr/inbox) -> /<lang>/index.html if present
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^([a-z]{2}(?:-[a-z]{2})?)(?:/.*)?$ /$1/index.html [L]
-
-  # 10. Final Nuxt router fallback for remaining un-prerendered routes
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
-  RewriteRule ^ /index.html [L]
+  # 8. Serve prerendered 404 page if present, otherwise standard 404
+  RewriteCond %{DOCUMENT_ROOT}/404.html -f
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # =============================================================================
@@ -98,8 +94,8 @@ Options -Indexes -MultiViews
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 
-  # Non-Nuxt JSON, XML, TXT
-  <FilesMatch "\.(xml|txt)$">
+  # XML, TXT, and JSON files
+  <FilesMatch "\.(xml|txt|json)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 
