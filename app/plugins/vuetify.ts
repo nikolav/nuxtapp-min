@@ -6,15 +6,15 @@ import { aliases, mdi } from "vuetify/iconsets/mdi-svg";
 import { srLatn, en, srCyrl } from "vuetify/locale";
 import { filter, map } from "rxjs/operators";
 
-// import DayJsAdapter from "@date-io/dayjs";
-// import enDayjs from "dayjs/locale/en";
-// import srDayjs from "dayjs/locale/sr";
-// import srCyrlDayjs from "dayjs/locale/sr-cyrl";
+import DayJsAdapter from "@date-io/dayjs";
+import enDayjs from "dayjs/locale/en";
+import srDayjs from "dayjs/locale/sr";
+import srCyrlDayjs from "dayjs/locale/sr-cyrl";
 
 import { TOKEN_appEmitter$ } from "~/keys";
 import { light, dark } from "~/assets/themes";
 import { displayDefaults as display } from "~/assets/breakpoints";
-// import { DatetimeService } from "~/services/datetime";
+import { DatetimeService } from "#shared/services/datetime";
 
 export default defineNuxtPlugin({
   name: "vuetify",
@@ -115,20 +115,21 @@ export default defineNuxtPlugin({
       },
 
       locale: {
-        locale: nuxtApp.vueApp.$nuxt.$i18n.locale.value || defaultLocale,
+        // locale: nuxtApp.vueApp.$nuxt.$i18n.locale.value || defaultLocale,
+        locale: nuxtApp.$i18n.locale.value || defaultLocale,
         fallback: "en",
         messages: { sr: srLatn, "sr-cyrl": srCyrl, en },
       },
 
-      // date: {
-      //   adapter: DayJsAdapter,
-      //   locale: {
-      //     sr: srDayjs,
-      //     "sr-cyrl": srCyrlDayjs,
-      //     en: enDayjs,
-      //   },
-      //   formats: DatetimeService.FORMAT,
-      // },
+      date: {
+        adapter: DayJsAdapter,
+        locale: {
+          sr: srDayjs,
+          "sr-cyrl": srCyrlDayjs,
+          en: enDayjs,
+        },
+        formats: DatetimeService.FORMAT,
+      },
     });
 
     nuxtApp.vueApp.use(vuetify);
@@ -145,8 +146,8 @@ export default defineNuxtPlugin({
   },
 });
 
-// declare module "vuetify" {
-//   namespace DateModule {
-//     interface Adapter extends DayJsAdapter {}
-//   }
-// }
+declare module "vuetify" {
+  namespace DateModule {
+    interface Adapter extends DayJsAdapter {}
+  }
+}

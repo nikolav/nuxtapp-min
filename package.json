@@ -16,6 +16,7 @@
     "tinker": "tsx tinker.ts "
   },
   "dependencies": {
+    "@date-io/dayjs": "^3.2.0",
     "@fontsource/roboto": "^5.3.1",
     "@mdi/font": "^7.4.47",
     "@nuxt/fonts": "^1.2.2",
@@ -44,6 +45,7 @@
     "@types/node": "^26.6.11",
     "@vueuse/nuxt": "^15.1.0",
     "sass": "^1.108.2",
+    "sass-loader": "^17.1.1",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vite-plugin-vuetify": "^2.1.3",
