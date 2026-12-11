@@ -4,7 +4,7 @@
 
 import { filter, map } from "rxjs/operators";
 
-import { darkRootClass, twPrefix } from "~/config/vars.env.public";
+import { darkRootClass } from "~/config/vars.env.public";
 import { useAppEmitter } from "~/composables/utils/use-app-emitter";
 
 const { $$ } = useNuxtApp();
@@ -13,9 +13,7 @@ const emitter$ = useAppEmitter();
 const preferredDarkClass = useObservable(
   emitter$.pipe(
     filter((event) => $$.config("events.EVENT_PREFERRED_DARK") === event.type),
-    map((event) =>
-      true === event.payload ? `${twPrefix}${darkRootClass}` : "",
-    ),
+    map((event) => (true === event.payload ? darkRootClass : "")),
   ),
 );
 
