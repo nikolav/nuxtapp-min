@@ -66,13 +66,13 @@
     text-shadow: none;
   }
 
-  :is(:root.theme-dark, .body--dark, .theme-dark) ::-moz-selection {
+  :is(:root.app-theme-dark, .app-theme-dark) ::-moz-selection {
     background: rgba(59, 130, 246, 0.45);
     color: #ffffff;
     text-shadow: none;
   }
 
-  :is(:root.theme-dark, .body--dark, .theme-dark) ::selection {
+  :is(:root.app-theme-dark, .app-theme-dark) ::selection {
     background: rgba(59, 130, 246, 0.45);
     color: #ffffff;
     text-shadow: none;

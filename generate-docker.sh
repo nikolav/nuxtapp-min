@@ -10,6 +10,8 @@ rm -rf .output .nuxt
 
 docker run --rm \
   -e CI=true \
+  -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+  -e NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" \
   -w /app \
   -v "$(pwd):/app" \
   -v nuxt_node_modules_ggufgab8c1et:/app/node_modules \

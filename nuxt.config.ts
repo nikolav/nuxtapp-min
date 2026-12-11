@@ -1,3 +1,4 @@
+import tailwindcssVite from "@tailwindcss/vite";
 import trimEnd_ from "lodash-es/trimEnd";
 import pick_ from "lodash-es/pick";
 
@@ -101,14 +102,23 @@ export default defineNuxtConfig({
         { name: "theme-color", content: "#fafafa" },
         { name: "format-detection", content: "telephone=no" },
       ],
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      link: [
+        //
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "stylesheet", href: "/layers.css" },
+      ],
       bodyAttrs: {},
       script: [],
     },
-    pageTransition: { name: "route-transition-blur", mode: "in-out" },
-    layoutTransition: { name: "route-transition-blur" },
+    pageTransition: { name: "app-route-transition-blur", mode: "in-out" },
+    layoutTransition: { name: "app-route-transition-blur" },
   },
-  css: ["~/assets/styles/app.scss", "~/assets/styles/tailwind.css"],
+  css: [
+    //
+    // "~/assets/styles/layers.css",
+    "~/assets/styles/app.scss",
+    "~/assets/styles/tailwind.css",
+  ],
 
   runtimeConfig: {
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
@@ -128,6 +138,10 @@ export default defineNuxtConfig({
     prerender: {
       failOnError: true,
     },
+  },
+
+  vite: {
+    plugins: [tailwindcssVite()],
   },
 
   experimental: {
@@ -185,13 +199,6 @@ export default defineNuxtConfig({
         file: "en.json",
       },
     ],
-  },
-
-  postcss: {
-    plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
-    },
   },
 
   image: {
