@@ -1,4 +1,4 @@
-@import "./layers.css";
+/* @import "./layers.css"; */
 @import "tailwindcss/theme.css" layer(theme) prefix(t);
 @import "tailwindcss/preflight.css" layer(app-base);
 @import "tailwindcss/utilities.css" layer(utilities) prefix(t);

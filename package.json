@@ -6,6 +6,7 @@
     "build": "nuxt build",
     "build:docker": "bash ./build-docker.sh ",
     "dev": "nuxt dev",
+    "dev:docker": "bash ./dev-docker.sh ",
     "generate": "nuxt generate",
     "generate:docker": "bash ./generate-docker.sh ",
     "preview": "nuxt preview",
