@@ -1,5 +1,5 @@
 # =============================================================================
-# 🔧 OPTIMIZED .htaccess - NUXT SSG + PHP SUPPORT + SECURITY
+# 🔧 OPTIMIZED .htaccess - NUXT SSR (LITESPEED NODE.JS SELECTOR) + PHP + SECURITY
 # =============================================================================
 
 # 🐘 PHP Handler (cPanel - DO NOT EDIT)
@@ -7,14 +7,16 @@
   AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
 </IfModule>
 
-DirectoryIndex index.html index.php
+DirectoryIndex index.php index.html
 Options -Indexes -MultiViews
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteBase /
 
-  # 1. Root redirect to /sr (use /sr/ if your Nuxt config enforces trailing slashes)
-  RewriteRule ^$ /sr [L,R=301]
+  # 1.1 No /sr/ root redirect (handled naturally by Nuxt SSR / i18n routing)
+  # 1.2 Root redirect to /sr (use /sr/ if your Nuxt config enforces trailing slashes)
+  # RewriteRule ^$ /sr [L,R=301]
 
   # 2. Block directory traversal and sensitive dotfiles/manifests (allow .well-known for SSL)
   RewriteCond %{REQUEST_URI} (\.\./|\.\.\\) [NC,OR]
@@ -50,25 +52,6 @@ Options -Indexes -MultiViews
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
-
-  # 7. Serve prerendered /path/index.html if present
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^(.+?)/?$ /$1/index.html [L]
-
-  # 8. Serve prerendered /path.html if present
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
-  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^(.+?)/?$ /$1.html [L]
-
-  # 9. Un-prerendered language route (e.g. /sr/inbox) -> /<lang>/index.html if present
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^([a-z]{2}(?:-[a-z]{2})?)(?:/.*)?$ /$1/index.html [L]
-
-  # 10. Final Nuxt router fallback for remaining un-prerendered routes
-  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$ [NC]
-  RewriteRule ^ /index.html [L]
 </IfModule>
 
 # =============================================================================
@@ -91,11 +74,6 @@ Options -Indexes -MultiViews
   # Static media & fonts outside _nuxt/ (long cache, not immutable)
   <FilesMatch "\.(png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|webp|avif)$">
     Header set Cache-Control "public, max-age=2592000"
-  </FilesMatch>
-
-  # HTML: always revalidate so new deploys never reference stale _nuxt/ chunks
-  <FilesMatch "\.(html|htm)$">
-    Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 
   # Non-Nuxt JSON, XML, TXT

@@ -18,6 +18,8 @@
   "dependencies": {
     "@fontsource/roboto": "^5.3.1",
     "@mdi/font": "^7.4.47",
+    "graphql": "^17.1.0",
+    "graphql-yoga": "^6.2.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",

@@ -17,6 +17,8 @@ docker run --rm --init \
   bash -c '
     set -euo pipefail
     corepack enable
+    pnpm config set store-dir /root/.local/share/pnpm/store
+
     if [ -f pnpm-lock.yaml ]; then
       pnpm install --frozen-lockfile
     else

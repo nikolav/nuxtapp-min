@@ -10,9 +10,9 @@ import pick_ from "lodash-es/pick";
 import ICONS from "./app/assets/icons-client.json";
 import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
-import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
+// import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
 
-const SSR = parseBoolean(process.env.NUXT_PUBLIC_SSR);
+const SSR = true;
 const PRODUCTION = [process.env.NODE_ENV].some((e) => "production" === e);
 
 const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
@@ -91,10 +91,13 @@ export default defineNuxtConfig({
         "referrer-policy": "strict-origin-when-cross-origin",
       },
     },
+
     // Immutable cache for hashed build assets
     "/_nuxt/**": {
       headers: { "cache-control": "public, max-age=31536000, immutable" },
     },
+
+    "/api/**": { cors: true, headers: { "Cache-Control": "no-cache" } },
   },
 
   app: {
@@ -144,6 +147,8 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    preset: "node-server",
+
     prerender: {
       failOnError: true,
     },
