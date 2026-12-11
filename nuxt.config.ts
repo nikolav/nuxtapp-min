@@ -8,11 +8,10 @@ import trimEnd_ from "lodash-es/trimEnd";
 import pick_ from "lodash-es/pick";
 
 import ICONS from "./app/assets/icons-client.json";
-import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
-import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
+// import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
 
-const SSR = parseBoolean(process.env.NUXT_PUBLIC_SSR);
+const SSR = false;
 const PRODUCTION = [process.env.NODE_ENV].some((e) => "production" === e);
 
 const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
@@ -26,7 +25,6 @@ const siteName = process.env.NUXT_PUBLIC_SITE_NAME ?? "Nuxt App";
 const siteDescription = process.env.NUXT_PUBLIC_SITE_DESCRIPTION ?? "Nuxt App";
 
 const isHttps = siteUrl.startsWith("https://");
-const { prerender: routesPrerender, ignore: routesIgnore } = ROUTES;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -70,12 +68,6 @@ export default defineNuxtConfig({
     "@nuxtjs/seo",
     "@nuxt/icon",
   ],
-
-  prerender: {
-    routes: [...routesPrerender],
-    ignore: [...routesIgnore],
-    crawlLinks: true,
-  },
 
   routeRules: {
     "/": { redirect: `/${defaultLocale}` },
@@ -144,8 +136,12 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    prerender: {
-      failOnError: true,
+    preset: "static",
+  },
+
+  hooks: {
+    "prerender:routes": async (cx) => {
+      cx.routes.clear();
     },
   },
 
@@ -244,6 +240,8 @@ export default defineNuxtConfig({
 
     // keep generated route values / metadata
     scanPageMeta: true,
+
+    prerenderErrorPages: true,
   },
 
   // Router config (Vue Router options)
