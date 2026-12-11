@@ -24,7 +24,7 @@ const i18n = useI18n();
   <div class="page--index">
     <AppNavLineSimple />
     <h2>page:index</h2>
-    <p>
+    <p class="t:text-red-500">
       <IconX class="t:text-sky-500 t:dark:text-red-500" icon="$complete" />
       Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias numquam
       cum neque.

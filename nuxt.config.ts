@@ -111,6 +111,7 @@ export default defineNuxtConfig({
       link: [
         //
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "stylesheet", href: "/layers.css" },
       ],
       bodyAttrs: {},
       script: [],
@@ -120,7 +121,7 @@ export default defineNuxtConfig({
   },
   css: [
     //
-    "~/assets/styles/layers.css",
+    // "~/assets/styles/layers.css",
     "~/assets/styles/app.scss",
     "~/assets/styles/tailwind.css",
   ],

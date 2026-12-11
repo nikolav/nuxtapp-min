@@ -1,4 +1,4 @@
-import "~/assets/styles/layers.css";
+// import "~/assets/styles/layers.css";
 
 import "@mdi/font/css/materialdesignicons.css";
 import "@fontsource/roboto/400.css";
