@@ -14,8 +14,8 @@ definePageMeta({
 </script>
 
 <template>
-  <div class="page--about">
+  <AppBoxPageWrap class="page--about">
     <AppNavLineSimple />
-    <h2>page:about</h2>
-  </div>
+    <h2 class="t:text-v-info">page:about</h2>
+  </AppBoxPageWrap>
 </template>
