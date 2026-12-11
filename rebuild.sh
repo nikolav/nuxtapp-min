@@ -9,6 +9,6 @@ rm -f pnpm-lock.yaml
 pnpm install --no-frozen-lockfile
 
 echo "⚙️ Preparing Nuxt..."
-pnpm run postinstall
+pnpm postinstall
 
 echo "✅ Done."
