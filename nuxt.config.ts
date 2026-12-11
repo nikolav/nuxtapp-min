@@ -1,4 +1,9 @@
 import tailwindcssVite from "@tailwindcss/vite";
+import {
+  default as vitePluginVuetify,
+  transformAssetUrls,
+} from "vite-plugin-vuetify";
+
 import trimEnd_ from "lodash-es/trimEnd";
 import pick_ from "lodash-es/pick";
 
@@ -142,8 +147,91 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    // include dynamic routes
+    "prerender:routes": async (ctx) => {
+      // posts.forEach((post) => ctx.routes.add(getPath(post)));
+    },
+
+    "vite:extendConfig"(config: any) {
+      config.plugins ||= [];
+      config.plugins.push(
+        ...vitePluginVuetify({
+          autoImport: true,
+          styles: {
+            configFile: "assets/styles/vuetify/settings.scss",
+          },
+        }),
+      );
+    },
+  },
+
+  // @@VITE ⚡
+  // @@VITE 💚
   vite: {
     plugins: [tailwindcssVite()],
+    // server: {
+    //   watch: {
+    //     ignored: [
+    //       "**/.git/**",
+    //       "**/node_modules/**",
+    //       "**/.nuxt/**",
+    //       "**/.output/**",
+    //       "**/dist/**",
+    //     ],
+    //     usePolling: true,
+    //     interval: 100,
+    //   },
+    //   ws: {
+    //     // helps when localhost/ipv6 gets weird
+    //     protocol: "ws",
+    //     host: "localhost",
+    //   },
+    // },
+    build: {
+      chunkSizeWarningLimit: 1024,
+      cssMinify: false,
+      rollupOptions: {
+        output: {
+          manualChunks: (id: any) => {
+            if (!id.includes("node_modules")) return;
+
+            // big deps standalone
+            // if (id.includes("/firebase/")) return "firebase";
+            if (id.includes("/vuetify/") || id.includes("/@mdi/")) return "ui";
+
+            return;
+          },
+        },
+      },
+    },
+    vue: {
+      template: {
+        transformAssetUrls,
+      },
+    },
+    // global scss injection for all preprocessed .scss files
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData:
+            '@use "~/assets/styles/preprocessor-defaults-overrides.scss" as *;',
+        },
+      },
+    },
+    ssr: { noExternal: ["vuetify"] },
+
+    clearScreen: false,
+  },
+
+  build: {
+    transpile: ["vuetify"],
+  },
+
+  vue: {
+    compilerOptions: {
+      isCustomElement: (tag) => ["suspense"].includes(tag),
+    },
   },
 
   experimental: {

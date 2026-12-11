@@ -1,5 +1,5 @@
 <template>
-  <div class="layout--defaut">
+  <v-main class="layout--defaut">
     <slot />
-  </div>
+  </v-main>
 </template>

@@ -1,0 +1,7 @@
+@theme inline {
+  --font-app-base: var(--app-ff-base);
+  --font-app-sans: var(--app-ff-sans);
+  --font-app-serif: var(--app-ff-serif);
+  --font-app-mono: var(--app-ff-mono);
+  --font-app-comic: var(--app-ff-comic);
+}

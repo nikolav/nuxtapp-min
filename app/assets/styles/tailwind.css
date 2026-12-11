@@ -4,6 +4,75 @@
 @import "tailwindcss/utilities.css" layer(utilities) prefix(t);
 
 @import "./breakpoints.css";
+
 @import "./theme-v-colors.css";
+@import "./theme-v-fonts.css";
 
 @custom-variant dark (&:where(.app-theme-dark, .app-theme-dark *));
+
+@layer components {
+  .app-container-reset {
+    /* layout sanity */
+    @apply t:box-border t:min-w-0 t:min-h-0;
+
+    /* spacing reset */
+    @apply t:m-0 t:p-0;
+
+    /* visual reset */
+    @apply t:bg-transparent t:border-0 t:rounded-none t:shadow-none t:outline-none;
+
+    /* interaction */
+    @apply t:select-auto t:pointer-events-auto;
+
+    /* isolate stacking context (prevents weird z-index bleed) */
+    @apply t:isolate;
+  }
+
+  .app-container-reset--inline {
+    /* keep it inline + sane sizing */
+    @apply t:inline t:align-baseline t:box-border t:min-w-0 t:min-h-0;
+
+    /* spacing reset */
+    @apply t:m-0 t:p-0;
+
+    /* visual reset */
+    @apply t:bg-transparent t:border-0 t:rounded-none t:shadow-none t:outline-none;
+
+    /* typography: inherit everything from parent */
+
+    /* interaction */
+    @apply t:select-auto t:pointer-events-auto;
+
+    /* don’t create a stacking context by default (inline wrappers usually shouldn’t) */
+    @apply t:isolate;
+  }
+
+  /* Popup/Overlay container reset. Structural wrapper only — NO visual responsibility */
+  .app-popup-container {
+    @apply t:block
+      t:relative
+      t:box-border
+      t:m-0
+      t:p-0
+      t:border-0
+      t:bg-transparent
+
+      t:text-inherit
+      t:text-left
+
+      t:pointer-events-auto
+      t:touch-manipulation
+
+      t:outline-none;
+  }
+
+  /* Animation-safe container */
+  .app-popup-container--animated {
+    will-change: transform, opacity;
+    transform-origin: center;
+  }
+
+  .app-popup-panel {
+    @apply t:box-border t:max-w-full t:max-h-full;
+  }
+}
