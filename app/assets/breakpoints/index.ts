@@ -1,8 +1,8 @@
 import type { VuetifyOptions } from "vuetify";
 
+// @@sync:breakpoints
 export const displayDefaults = <VuetifyOptions["display"]>{
   mobileBreakpoint: "sm",
-  // @@sync:breakpoints
   thresholds: {
     xs: 0,
     sm: 600,
