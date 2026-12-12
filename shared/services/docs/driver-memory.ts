@@ -1,7 +1,10 @@
 import { BehaviorSubject } from "rxjs";
 import reduce_ from "lodash-es/reduce";
 
-import { CollectionsBase, type TCollectionsKeyGetSet } from "./base";
+import {
+  CollectionsBase,
+  type TCollectionsKeyGetSet,
+} from "#shared/lib/docs/base";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
 import { isPresent } from "#shared/utils/is-present/is-present";
 

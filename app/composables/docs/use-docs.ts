@@ -2,7 +2,7 @@ import {
   CollectionsBase,
   type TCollectionsKeyGetSet,
 } from "#shared/lib/docs/base";
-import { CollectionsMemory } from "#shared/lib/docs/memory";
+import { CollectionsMemory } from "#shared/services/docs/driver-memory";
 
 export const useDocs = (collectionName: string, key: TCollectionsKeyGetSet) => {
   const service: CollectionsBase = {
