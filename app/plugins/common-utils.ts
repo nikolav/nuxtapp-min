@@ -6,6 +6,7 @@ import { onDebug } from "#shared/utils/on-debug/on-debug";
 import { isPresent } from "#shared/utils/is-present/is-present";
 import { isNumeric } from "#shared/utils/is-numeric/is-numeric";
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
+import { uuid } from "#shared/utils/uuid/uuid";
 import { resolved } from "~/utils/obs/resolved";
 
 export default defineNuxtPlugin({
@@ -25,6 +26,7 @@ export default defineNuxtPlugin({
           },
 
           // local
+          uuid,
           resolved,
           parseBoolean,
           isNumeric,
