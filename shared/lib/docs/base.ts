@@ -2,7 +2,10 @@ import type { BehaviorSubject } from "rxjs";
 
 export type TCollectionsKeyGetSet = {
   get: (item: TJsonData) => TNullish<TJsonLiteral>;
-  set: (item: TJsonData, key?: TNullish<TJsonLiteral>) => void;
+  set: (
+    item: TJsonData,
+    key?: TNullish<TJsonLiteral>,
+  ) => TNullish<TJsonLiteral>;
 };
 
 export abstract class CollectionsBase {

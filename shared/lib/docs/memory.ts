@@ -33,8 +33,7 @@ export class CollectionsMemory extends CollectionsBase {
           if (node) {
             deepmerge_(node, patch);
           } else {
-            this.key.set(patch, key);
-            res.push(patch);
+            if (isPresent(this.key.set(patch, key))) res.push(patch);
           }
           return res;
         },

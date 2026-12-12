@@ -21,9 +21,7 @@ const i18n = useI18n();
 
 const dd = useDocs("foo:1", {
   get: (item) => <TNullish<string>>item["id"],
-  set: (item, k) => {
-    item["id"] = `${k ?? Math.random()}`;
-  },
+  set: (item, k) => (item["id"] = `${k ?? Math.random()}`),
 });
 
 // @@eos
@@ -51,7 +49,7 @@ const dd = useDocs("foo:1", {
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
     <AppBoxBase>
-      <VBtn @click="dd.commit({ id: '122333', x: Math.random() })">ok</VBtn>
+      <VBtn @click="dd.commit({ x: Math.random() })">ok</VBtn>
     </AppBoxBase>
     <small>
       <pre>{{ dd.data.value }}</pre>
