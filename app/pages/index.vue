@@ -25,7 +25,11 @@ const i18n = useI18n();
     <AppNavLineSimple />
     <h2>page:index</h2>
     <p>
-      <IconX class="t:text-sky-500 t:dark:text-red-500" icon="x:iron-man-mask" size="2em" />
+      <IconX
+        class="t:text-sky-500 t:dark:text-red-500"
+        icon="x:iron-man-mask"
+        size="2em"
+      />
       Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias numquam
       cum neque.
     </p>
