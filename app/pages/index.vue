@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToggleFlag } from "~/composables/state/use-toggle-flag";
+import { useDocs } from "~/composables/docs/use-docs";
 
 definePageMeta({
   context: {
@@ -19,7 +19,12 @@ definePageMeta({
 
 const i18n = useI18n();
 
-const toggle = useToggleFlag();
+const dd = useDocs("foo:1", {
+  get: (item) => <TNullish<string>>item["id"],
+  set: (item, k) => {
+    item["id"] = `${k ?? Math.random()}`;
+  },
+});
 
 // @@eos
 </script>
@@ -46,10 +51,10 @@ const toggle = useToggleFlag();
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
     <AppBoxBase>
-      <VBtn @click="toggle">ok</VBtn>
+      <VBtn @click="dd.commit({ id: '122333', x: Math.random() })">ok</VBtn>
     </AppBoxBase>
-    <AppOverlayScreen v-model="toggle.isActive.value">
-      <VBtn @click="toggle.off">close</VBtn>
-    </AppOverlayScreen>
+    <small>
+      <pre>{{ dd.data.value }}</pre>
+    </small>
   </AppBoxPageWrap>
 </template>
