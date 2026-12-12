@@ -5,8 +5,6 @@ import { defer, from, isObservable } from "rxjs";
 import { from as vufrom } from "@vueuse/rxjs";
 import isFunction from "lodash-es/isFunction";
 
-import type { TMaybeAsync } from "#shared/types/streams.types";
-
 const isPromiseLike = <T = unknown>(x: any): x is PromiseLike<T> =>
   isFunction(Object(x).then);
 
