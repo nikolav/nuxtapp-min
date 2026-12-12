@@ -13,8 +13,6 @@ const deepmerge_ = deepmerge();
 export class CollectionsMemory extends CollectionsBase {
   private static cached = <{ [key: string]: CollectionsMemory }>{};
 
-  readonly data$ = new BehaviorSubject<TJsonData[]>([]);
-
   private constructor(
     private collectionName: string,
     key: TCollectionsKeyGetSet,

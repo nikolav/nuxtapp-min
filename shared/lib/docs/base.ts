@@ -1,4 +1,4 @@
-import type { BehaviorSubject } from "rxjs";
+import { BehaviorSubject } from "rxjs";
 
 export type TCollectionsKeyGetSet = {
   get: (item: TJsonData) => TNullish<string>;
@@ -6,7 +6,7 @@ export type TCollectionsKeyGetSet = {
 };
 
 export abstract class CollectionsBase {
-  abstract data$: BehaviorSubject<TJsonData[]>;
+  readonly data$ = new BehaviorSubject(<TJsonData[]>[]);
 
   // pass item key getter
   constructor(public key: TCollectionsKeyGetSet) {}
