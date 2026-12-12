@@ -27,11 +27,17 @@ const toggle = useToggleFlag();
 <template>
   <AppBoxPageWrap class="page--index">
     <AppNavLineSimple />
-    <h2>
-      <IconX class="t:text-sky-500 t:dark:text-red-500" icon="$complete" />
-      <span class="t:text-v-success t:bg-v-on-success"> page:index </span>
-    </h2>
-    <AppBoxBase class="t:font-app-comic t:text-xl text-center">
+    <h2>page:index</h2>
+    <p>
+      <IconX
+        class="t:text-sky-500 t:dark:text-red-500"
+        icon="x:iron-man-mask"
+        size="2em"
+      />
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias numquam
+      cum neque.
+    </p>
+    <AppBoxBase>
       {{ $t("hello") }}
     </AppBoxBase>
     <div class="t:flex t:gap-x-2 t:justify-center">
