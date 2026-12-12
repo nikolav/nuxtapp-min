@@ -1,6 +1,5 @@
 import { StorageBase } from "#shared/lib/storage/base";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
-import { cloned } from "#shared/utils/cloned/cloned";
 
 const deepmerge_ = deepmerge();
 
@@ -20,7 +19,7 @@ export class StorageMemory extends StorageBase {
 
   // read store -> this.data$
   pull() {
-    this.data$.next(cloned(StorageMemory.store));
+    this.data$.next(deepmerge_(<TJsonData>{}, StorageMemory.store));
   }
 
   static single() {

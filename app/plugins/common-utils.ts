@@ -1,7 +1,6 @@
 import get from "lodash-es/get";
 import isString from "lodash-es/isString";
 
-import { cloned } from "#shared/utils/cloned/cloned";
 import { configItem } from "#shared/utils/config-item/config-item";
 import { isNumeric } from "#shared/utils/is-numeric/is-numeric";
 import { isPresent } from "#shared/utils/is-present/is-present";
@@ -27,7 +26,6 @@ export default defineNuxtPlugin({
           },
 
           // local
-          cloned,
           uuid,
           resolved,
           parseBoolean,

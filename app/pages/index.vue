@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDocs } from "~/composables/docs/use-docs";
+import { useDataStore } from "~/composables/storage/use-data-store";
 
 definePageMeta({
   context: {
@@ -19,10 +19,7 @@ definePageMeta({
 
 const i18n = useI18n();
 
-const dd = useDocs("foo:1", {
-  get: (item) => <TNullish<string>>item["id"],
-  set: (item, k) => (item["id"] = `${k ?? Math.random()}`),
-});
+const d = useDataStore();
 
 // @@eos
 </script>
@@ -49,10 +46,13 @@ const dd = useDocs("foo:1", {
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
     <AppBoxBase>
-      <VBtn @click="dd.commit({ x: Math.random() })">ok</VBtn>
+      <VBtn @click="d.commit({ x: Math.random(), y: { z: Math.random() } })"
+        >commit</VBtn
+      >
+      <VBtn @click="d.pull()">pull</VBtn>
     </AppBoxBase>
     <small>
-      <pre>{{ dd.data.value }}</pre>
+      <pre>{{ d.data.value }}</pre>
     </small>
   </AppBoxPageWrap>
 </template>
