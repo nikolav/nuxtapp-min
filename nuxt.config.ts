@@ -69,7 +69,6 @@ export default defineNuxtConfig({
   prerender: {
     routes: [...routesPrerender],
     ignore: [...routesIgnore],
-    crawlLinks: true,
   },
 
   routeRules: {

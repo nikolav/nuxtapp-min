@@ -3,17 +3,19 @@ const { finalizePendingLocaleChange } = useI18n();
 </script>
 
 <template>
-  <AppSetupBase />
+  <AppBoxAppWrap class="app--root">
+    <AppSetupBase />
 
-  <AppSetupSeoBase />
+    <AppSetupSeoBase />
 
-  <AppSetupOnLocaleChange />
+    <AppSetupOnLocaleChange />
 
-  <AppSetupOnPreferredDarkChange />
+    <AppSetupOnPreferredDarkChange />
 
-  <AppSetupEmit />
+    <AppSetupEmit />
 
-  <NuxtLayout>
-    <NuxtPage :transition="{ onBeforeEnter: finalizePendingLocaleChange }" />
-  </NuxtLayout>
+    <NuxtLayout>
+      <NuxtPage :transition="{ onBeforeEnter: finalizePendingLocaleChange }" />
+    </NuxtLayout>
+  </AppBoxAppWrap>
 </template>

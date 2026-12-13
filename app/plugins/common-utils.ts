@@ -3,9 +3,13 @@ import isString from "lodash-es/isString";
 
 import { configItem } from "#shared/utils/config-item/config-item";
 import { onDebug } from "#shared/utils/on-debug/on-debug";
-import { isPresent } from "#shared/utils/is-present/is-present";
-import { isNumeric } from "#shared/utils/is-numeric/is-numeric";
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
+import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
+import { isNumeric } from "#shared/utils/is/is-numeric";
+import { isPresent } from "#shared/utils/is/is-present";
+import { uuid } from "#shared/utils/uuid/uuid";
+
+import { resolved } from "~/utils/obs/resolved";
 
 export default defineNuxtPlugin({
   enforce: "pre",
@@ -18,7 +22,29 @@ export default defineNuxtPlugin({
           isString,
           get,
 
+          // other 3rd party
+          uuid,
+
+          //
+          core: {
+            cp: Object.assign.bind(Object),
+          },
+
           // local
+          resolved,
+          merge: Object.assign(deepmerge(), {
+            concat: deepmerge({ arrayMergeStrategy: deepmerge.concat }),
+            concatDifference: deepmerge({
+              arrayMergeStrategy: deepmerge.concatDifference,
+            }),
+            replace: deepmerge({ arrayMergeStrategy: deepmerge.replace }),
+            replaceNonempty: deepmerge({
+              arrayMergeStrategy: deepmerge.replaceNonempty,
+            }),
+            unique: deepmerge({
+              arrayMergeStrategy: deepmerge.unique,
+            }),
+          }),
           parseBoolean,
           isNumeric,
           isPresent,

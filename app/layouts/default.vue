@@ -1,5 +1,5 @@
 <template>
-  <div class="layout--defaut">
+  <AppBoxLayoutWrap class="layout--defaut">
     <slot />
-  </div>
+  </AppBoxLayoutWrap>
 </template>
