@@ -6,7 +6,7 @@ import {
   type TCollectionsKeyGetSet,
 } from "#shared/lib/docs/base";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
-import { isPresent } from "#shared/utils/is-present/is-present";
+import { isPresent } from "#shared/utils/is/is-present";
 
 const deepmerge_ = deepmerge();
 

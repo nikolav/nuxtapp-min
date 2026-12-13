@@ -3,10 +3,8 @@ import { toRef } from "vue";
 import type { Observable } from "rxjs";
 import { defer, from, isObservable } from "rxjs";
 import { from as vufrom } from "@vueuse/rxjs";
-import isFunction from "lodash-es/isFunction";
 
-const isPromiseLike = <T = unknown>(x: any): x is PromiseLike<T> =>
-  isFunction(Object(x).then);
+import { isPromiseLike } from "#shared/utils/is/is-promise-like";
 
 export const to$ = <T = unknown>(
   input: TMaybeAsync<T>,

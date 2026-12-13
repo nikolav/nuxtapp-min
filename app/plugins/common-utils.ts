@@ -2,12 +2,12 @@ import get from "lodash-es/get";
 import isString from "lodash-es/isString";
 
 import { configItem } from "#shared/utils/config-item/config-item";
-import { isNumeric } from "#shared/utils/is-numeric/is-numeric";
-import { isPresent } from "#shared/utils/is-present/is-present";
+import { isPresent } from "#shared/utils/is/is-present";
 import { onDebug } from "#shared/utils/on-debug/on-debug";
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
 import { resolved } from "~/utils/obs/resolved";
 import { uuid } from "#shared/utils/uuid/uuid";
+import { isNumeric } from "#shared/utils/is/is-numeric";
 
 export default defineNuxtPlugin({
   enforce: "pre",

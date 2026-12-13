@@ -1,7 +1,7 @@
 import { first, shareReplay } from "rxjs/operators";
 
 import type { TMaybeAsync } from "#shared/types/streams.types";
-import { isPresent } from "#shared/utils/is-present/is-present";
+import { isPresent } from "#shared/utils/is/is-present";
 import { True } from "#shared/utils/bool/bool";
 import { to$ } from "~/utils/obs/to-obs";
 
