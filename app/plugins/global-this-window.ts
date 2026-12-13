@@ -1,7 +1,7 @@
 import { defer, EMPTY, of } from "rxjs";
 import { catchError } from "rxjs/operators";
 
-import { single$ } from "#shared/utils/single-obs/single-obs";
+import { single$ } from "~/utils/obs/single-obs";
 import { onDebug } from "#shared/utils/on-debug/on-debug";
 
 export default defineNuxtPlugin({
