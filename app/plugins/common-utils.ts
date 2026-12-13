@@ -7,6 +7,7 @@ import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
 import { isNumeric } from "#shared/utils/is/is-numeric";
 import { isPresent } from "#shared/utils/is/is-present";
+import { uuid } from "#shared/utils/uuid/uuid";
 
 import { resolved } from "~/utils/obs/resolved";
 
@@ -20,6 +21,9 @@ export default defineNuxtPlugin({
           // lodash
           isString,
           get,
+
+          // other 3rd party
+          uuid,
 
           //
           core: {

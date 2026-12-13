@@ -4,7 +4,7 @@ import { CollectionsBase } from "#shared/lib/docs/base";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
 import { isPresent } from "#shared/utils/is/is-present";
 
-const deepmerge_ = deepmerge();
+const merge_ = deepmerge();
 
 export class CollectionsMemory extends CollectionsBase {
   private static cached = <{ [key: string]: CollectionsMemory }>{};
@@ -28,7 +28,7 @@ export class CollectionsMemory extends CollectionsBase {
             ? res.find((item) => key === this.key.get(item))
             : null;
           if (node) {
-            deepmerge_(node, patch);
+            merge_(node, patch);
           } else {
             if (isPresent(this.key.set(patch, key))) res.push(patch);
           }
