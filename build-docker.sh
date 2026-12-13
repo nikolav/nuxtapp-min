@@ -7,7 +7,7 @@ export MSYS2_ARG_CONV_EXCL="*"
 
 docker run --rm --init \
   -e CI=true \
-  -e -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+  -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
   -e NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" \
   -w /app \
   -v "$(pwd):/app" \

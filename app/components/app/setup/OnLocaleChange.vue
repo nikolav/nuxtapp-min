@@ -6,7 +6,6 @@ import { useAppEmitter } from "~/composables/utils/use-app-emitter";
 
 const { $$ } = useNuxtApp();
 const emitter$ = useAppEmitter();
-// const localeSaved = useLocalStorage($$.config("key.KEY_LOCALE_SAVED")!, "");
 
 useSubscription(
   emitter$
@@ -14,7 +13,7 @@ useSubscription(
       filter(
         (event) =>
           $$.config("events.EVENT_LOCALE_CHANGE") === event.type &&
-          $$.isPresent(event.payload),
+          !!event.payload,
       ),
       switchMap((event) => of(String(event.payload))),
     )
