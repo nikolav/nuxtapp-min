@@ -21,7 +21,7 @@ const i18n = useI18n();
 </script>
 
 <template>
-  <div class="page--index">
+  <AppBoxPageWrap class="page--index">
     <AppNavLineSimple />
     <h2>page:index</h2>
     <p>
@@ -41,5 +41,5 @@ const i18n = useI18n();
       <button @click="i18n.setLocale('sr-cyrl')">sr-cyrl</button>
       <button @click="i18n.setLocale('en')">en</button>
     </div>
-  </div>
+  </AppBoxPageWrap>
 </template>

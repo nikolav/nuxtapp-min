@@ -8,7 +8,7 @@ export MSYS2_ARG_CONV_EXCL="*"
 # Remove stale output before build to avoid cross-platform contamination
 rm -rf .output .nuxt
 
-docker run --rm \
+docker run --rm --init \
   -e CI=true \
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
   -e NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" \

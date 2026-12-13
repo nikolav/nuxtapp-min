@@ -21,6 +21,10 @@ watchEffect(() => {
   });
 });
 
+onNuxtReady(async () => {
+  emitter$.next(<TEventApp>{ type: $$.config("events.EVENT_NUXT_READY") });
+});
+
 // @@eos
 </script>
 

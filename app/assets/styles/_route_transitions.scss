@@ -1,16 +1,18 @@
-.app-route-transition-blur-enter-active,
-.app-route-transition-blur-leave-active {
-  transition: all var(--app-transition-duration, 0.24s) ease-out;
-}
+@layer app-base {
+  .app-route-transition-blur-enter-active,
+  .app-route-transition-blur-leave-active {
+    transition: all var(--app-transition-duration, 0.24s) ease-out;
+  }
 
-.app-route-transition-blur-enter-from,
-.app-route-transition-blur-leave-to {
-  opacity: 0;
-  filter: blur(0.122rem);
-}
+  .app-route-transition-blur-enter-from,
+  .app-route-transition-blur-leave-to {
+    opacity: 0;
+    filter: blur(0.122rem);
+  }
 
-.app-route-transition-blur-leave-active {
-  position: absolute;
-  z-index: -1;
-  width: 100%;
+  .app-route-transition-blur-leave-active {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+  }
 }
