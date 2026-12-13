@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDataStore } from "~/composables/storage/use-data-store";
+import { useDocs } from "~/composables/docs/use-docs";
 
 definePageMeta({
   context: {
@@ -17,9 +17,13 @@ definePageMeta({
   },
 });
 
+const { $$ } = useNuxtApp();
 const i18n = useI18n();
 
-const d = useDataStore();
+const dd = useDocs("foo:1", {
+  get: (item) => <TNullish<string>>item["id"],
+  set: (item, key) => (item["id"] = `${key ?? $$.uuid()}`),
+});
 
 // @@eos
 </script>
@@ -37,7 +41,7 @@ const d = useDataStore();
       Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias numquam
       cum neque.
     </p>
-    <AppBoxBase>
+    <AppBoxBase class="t:font-app-comic t:text-center">
       {{ $t("hello") }}
     </AppBoxBase>
     <div class="t:flex t:gap-x-2 t:justify-center">
@@ -45,14 +49,21 @@ const d = useDataStore();
       <VBtn @click="i18n.setLocale('sr-cyrl')">sr-cyrl</VBtn>
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
-    <AppBoxBase>
-      <VBtn @click="d.commit({ x: Math.random(), y: { z: Math.random() } })"
-        >commit</VBtn
+    <AppBoxBase class="t:flex t:gap-x-2 t:px-2 t:*:bg-sky-500 t:*:p-2">
+      <button
+        @click="
+          dd.commit({
+            id: '04adae5f-84ab-4495-9f72-8db87bc8b41a',
+            x: Math.random(),
+          })
+        "
       >
-      <VBtn @click="d.pull()">pull</VBtn>
+        ok
+      </button>
+      <button @click="dd.pull()">pull</button>
     </AppBoxBase>
     <small>
-      <pre>{{ d.data.value }}</pre>
+      <pre>{{ dd.data.value }}</pre>
     </small>
   </AppBoxPageWrap>
 </template>

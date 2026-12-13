@@ -16,6 +16,6 @@ definePageMeta({
 <template>
   <AppBoxPageWrap class="page--about">
     <AppNavLineSimple />
-    <h2 class="t:text-v-info">page:about</h2>
+    <h2>page:about</h2>
   </AppBoxPageWrap>
 </template>

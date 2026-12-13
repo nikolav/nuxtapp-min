@@ -6,7 +6,7 @@
 @import "./breakpoints.css";
 
 @import "./theme-v-colors.css";
-@import "./theme-v-fonts.css";
+@import "./theme-app-fonts.css";
 
 @custom-variant dark (&:where(.app-theme-dark, .app-theme-dark *));
 

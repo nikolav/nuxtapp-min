@@ -1,4 +1,4 @@
-export default defineEventHandler(async () => ({
+export default defineEventHandler(() => ({
   status: "ok",
   payload: Date.now(),
 }));

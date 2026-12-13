@@ -1,7 +1,7 @@
 import { StorageBase } from "#shared/lib/storage/base";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
 
-const deepmerge_ = deepmerge();
+const merge_ = deepmerge();
 
 export class StorageMemory extends StorageBase {
   private static readonly store = <TJsonData>{};
@@ -14,12 +14,12 @@ export class StorageMemory extends StorageBase {
 
   // push patch to store
   commit(patch: TJsonData) {
-    deepmerge_(StorageMemory.store, patch);
+    merge_(StorageMemory.store, patch);
   }
 
   // read store -> this.data$
   pull() {
-    this.data$.next(deepmerge_(<TJsonData>{}, StorageMemory.store));
+    this.data$.next(merge_(<TJsonData>{}, StorageMemory.store));
   }
 
   static single() {

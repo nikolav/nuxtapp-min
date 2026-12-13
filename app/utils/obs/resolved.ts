@@ -1,8 +1,8 @@
 import { firstValueFrom } from "rxjs";
 import { filter } from "rxjs/operators";
 
-import { to$ } from "./to-obs";
 import { isPresent } from "#shared/utils/is/is-present";
+import { to$ } from "./to-obs";
 
 export const resolved = <T = unknown>(val: TMaybeAsync<T>, present = false) =>
   firstValueFrom(
