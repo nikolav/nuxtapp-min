@@ -16,8 +16,6 @@
     "tinker": "tsx tinker.ts "
   },
   "dependencies": {
-    "graphql": "^17.1.0",
-    "graphql-yoga": "^6.2.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
@@ -29,6 +27,9 @@
     "@vueuse/core": "^15.1.0",
     "@vueuse/rxjs": "^15.1.0",
     "dayjs": "^1.11.23",
+    "graphql": "^17.1.0",
+    "graphql-yoga": "^6.2.0",
+    "ioredis": "^5.11.1",
     "lodash-es": "^4.18.1",
     "nuxt": "^4.7.1",
     "nuxt-security": "2.5.1",
