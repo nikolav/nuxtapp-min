@@ -49,11 +49,11 @@ const dd = useDocs("foo:1", {
       <VBtn @click="i18n.setLocale('sr-cyrl')">sr-cyrl</VBtn>
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
-    <AppBoxBase class="t:flex t:gap-x-2 t:px-2">
+    <AppBoxBase class="t:flex t:gap-x-2 t:px-2 t:*:bg-sky-500 t:*:p-2">
       <VBtn
         @click="
           dd.commit({
-            id: '6621c8c2-ff4c-45f3-8d4f-9044a05f3a4f',
+            id: '04adae5f-84ab-4495-9f72-8db87bc8b41a',
             x: Math.random(),
           })
         "

@@ -1,7 +1,5 @@
 <template>
-  <AppBoxLayoutWrap class="layout--defaut">
-    <VMain>
-      <slot />
-    </VMain>
-  </AppBoxLayoutWrap>
+  <VMain class="layout--defaut">
+    <slot />
+  </VMain>
 </template>
