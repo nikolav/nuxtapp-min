@@ -1,6 +1,6 @@
 import get_ from "lodash-es/get";
 
-import { isPresent } from "#shared/utils/is-present/is-present";
+import { isPresent } from "#shared/utils/is/is-present";
 
 export const configItem = <T = unknown>(path: string, DEFAULT?: T) => {
   let value: TNullish<T>;

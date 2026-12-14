@@ -1,4 +1,7 @@
 {
   "welcome": "Dobrodošli",
-  "hello": "Zdravo"
+  "hello": "Zdravo",
+  "v-form-rules-error-messages": {
+    "numeric_pos": "Samo pozitivni brojevi"
+  }
 }

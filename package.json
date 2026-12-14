@@ -16,6 +16,7 @@
     "tinker": "tsx tinker.ts "
   },
   "dependencies": {
+    "@date-io/dayjs": "^3.2.0",
     "@fontsource/roboto": "^5.3.1",
     "@mdi/font": "^7.4.47",
     "graphql": "^17.1.0",
@@ -30,12 +31,16 @@
     "@vueuse/components": "^15.1.0",
     "@vueuse/core": "^15.1.0",
     "@vueuse/rxjs": "^15.1.0",
+    "dayjs": "^1.11.23",
+    "graphql": "^17.1.0",
+    "graphql-request": "^7.4.0",
     "lodash-es": "^4.18.1",
     "nuxt": "^4.7.1",
     "nuxt-security": "2.5.1",
     "pinia": "^4.1.0",
     "rxjs": "^7.8.2",
     "tailwindcss": "^4.3.5",
+    "uuid": "^14.0.3",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3",
     "zod": "^4.6.7"
@@ -45,6 +50,7 @@
     "@types/node": "^26.6.11",
     "@vueuse/nuxt": "^15.1.0",
     "sass": "^1.108.2",
+    "sass-loader": "^17.1.1",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vite-plugin-vuetify": "^2.1.3",

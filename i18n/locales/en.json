@@ -1,4 +1,7 @@
 {
   "welcome": "Welcome",
-  "hello": "Hello"
+  "hello": "Hello",
+  "v-form-rules-error-messages": {
+    "numeric_pos": "Only positive numbers"
+  }
 }

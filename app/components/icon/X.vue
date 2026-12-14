@@ -14,8 +14,8 @@ const vuetifyIcon = computed(() =>
 // @@eos
 </script>
 <template>
-  <component v-if="isRenderFN" :is="props.icon" v-bind="$attrs" />
-  <IconSvg v-else-if="xsvg" :icon="xsvg" v-bind="$attrs" />
-  <VIcon v-else-if="vuetifyIcon" :icon="vuetifyIcon" v-bind="$attrs" />
-  <NuxtIcon v-else :name="`${props.icon}`" v-bind="$attrs" />
+  <component v-if="isRenderFN" :is="props.icon" />
+  <IconSvg v-else-if="xsvg" :icon="xsvg" />
+  <VIcon v-else-if="vuetifyIcon" :icon="vuetifyIcon" />
+  <NuxtIcon v-else :name="`${props.icon}`" />
 </template>
