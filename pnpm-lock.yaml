@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  nuxt-og-image>tailwindcss:peer: 3 || 4
+
 importers:
 
   .:
@@ -3501,7 +3504,7 @@ packages:
       playwright-core: ^1.64.0
       satori: '>=0.47.1'
       sharp: ^0.35.5
-      tailwindcss: ^4.3.3
+      tailwindcss: 3 || 4
       unifont: ^1.0.3
       unstorage: ^1.17.5
       valibot: ^1.0.0
