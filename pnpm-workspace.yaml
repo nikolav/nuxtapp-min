@@ -2,23 +2,12 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
 
-# packages:
-#   - '.'
-
-# supportedArchitectures:
-#   os:
-#     - current
-#     - linux
-#     - darwin
-#   cpu:
-#     - current
-#     - x64
-#     - arm64
-
-peerDependencyRules:
-  allowedVersions:
-    "nuxt-og-image>tailwindcss": "3"
+overrides:
+  "nuxt-og-image>tailwindcss:peer": "3 || 4"
+  "graphql-request>graphql:peer": "^17.1.0"
 
 permissions:
   "@nuxtjs/seo":
+    skills: true
+  drizzle-kit:
     skills: true

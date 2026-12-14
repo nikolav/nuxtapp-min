@@ -1,5 +1,6 @@
 import get from "lodash-es/get";
 import isString from "lodash-es/isString";
+import trim from "lodash-es/trim";
 
 import { configItem } from "#shared/utils/config-item/config-item";
 import { isPresent } from "#shared/utils/is/is-present";
@@ -19,6 +20,7 @@ export default defineNuxtPlugin({
       provide: {
         $: {
           // lodash
+          trim,
           isString,
           get,
 
