@@ -15,9 +15,7 @@ const PROD = [
 
 const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
 const siteUrl = trimEnd_(
-  PROD
-    ? process.env.NUXT_PUBLIC_SITE_URL
-    : process.env.NUXT_PUBLIC_SITE_URL_DEV,
+  PROD ? process.env.SITE_URL : process.env.SITE_URL_DEV,
   "/",
 );
 const siteName = process.env.NUXT_PUBLIC_SITE_NAME ?? "Nuxt App";
@@ -144,13 +142,11 @@ export default defineNuxtConfig({
       siteSeoImage: "",
 
       siteUrl,
-      apiUrl: PROD
-        ? process.env.NUXT_PUBLIC_API_URL
-        : process.env.NUXT_PUBLIC_API_URL_DEV,
+      apiUrl: PROD ? process.env.API_URL : process.env.API_URL_DEV,
 
       endpoint: {
-        api: process.env.NUXT_PUBLIC_ENDPOINT_API,
-        graphql: process.env.NUXT_PUBLIC_ENDPOINT_GRAPHQL,
+        api: process.env.ENDPOINT_API,
+        graphql: process.env.ENDPOINT_GRAPHQL,
       },
     },
   },
