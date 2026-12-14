@@ -7,12 +7,15 @@ import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
 import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
 
-const SSR = parseBoolean(process.env.NUXT_PUBLIC_SSR);
-const PRODUCTION = [process.env.NODE_ENV].some((e) => "production" === e);
+const SSR = parseBoolean(process.env.SSR);
+const PROD = [
+  //
+  process.env.NODE_ENV,
+].some((e) => e && /production/i.test(e));
 
 const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
 const siteUrl = trimEnd_(
-  PRODUCTION
+  PROD
     ? process.env.NUXT_PUBLIC_SITE_URL
     : process.env.NUXT_PUBLIC_SITE_URL_DEV,
   "/",
@@ -128,12 +131,22 @@ export default defineNuxtConfig({
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     public: {
       ssr: SSR,
+
       defaultLocale,
-      siteUrl,
+
       siteName,
       siteDescription,
-      apiBase: process.env.NUXT_PUBLIC_API_BASE,
-      siteSeoImage: process.env.NUXT_PUBLIC_SITE_SEO_IMAGE,
+      siteSeoImage: "",
+
+      siteUrl,
+      apiUrl: PROD
+        ? process.env.NUXT_PUBLIC_API_URL
+        : process.env.NUXT_PUBLIC_API_URL_DEV,
+
+      endpoint: {
+        api: process.env.NUXT_PUBLIC_ENDPOINT_API,
+        graphql: process.env.NUXT_PUBLIC_ENDPOINT_GRAPHQL,
+      },
     },
   },
 
@@ -261,7 +274,7 @@ export default defineNuxtConfig({
 
       // only send hsts over https in production so local http dev is never locked
       strictTransportSecurity:
-        PRODUCTION && isHttps
+        PROD && isHttps
           ? { maxAge: 15552000, includeSubdomains: true, preload: false }
           : false,
 
@@ -304,14 +317,14 @@ export default defineNuxtConfig({
     name: siteName,
     description: siteDescription,
     trailingSlash: false,
-    indexable: PRODUCTION,
+    indexable: PROD,
   },
   robots: {
     // Only cache robots.txt in production
-    cacheControl: PRODUCTION ? "max-age=14400, must-revalidate" : false,
+    cacheControl: PROD ? "max-age=14400, must-revalidate" : false,
 
     // Block common non-SEO / utility paths in production; block everything in staging/dev
-    groups: PRODUCTION
+    groups: PROD
       ? [
           {
             userAgent: ["*"],
@@ -329,7 +342,7 @@ export default defineNuxtConfig({
     automaticDefaults: true,
     automaticOgAndTwitterTags: true,
     canonicalQueryWhitelist: ["page", "sort", "filter", "q"],
-    redirectToCanonicalSiteUrl: PRODUCTION,
+    redirectToCanonicalSiteUrl: PROD,
   },
   sitemap: {
     // # Enable only if all routes are static/prerendered (disables runtime sitemap generation);
@@ -337,7 +350,7 @@ export default defineNuxtConfig({
     zeroRuntime: true,
 
     // Runtime caching (ignored if zeroRuntime is true)
-    cacheMaxAgeSeconds: PRODUCTION ? 60 * 60 : 0,
+    cacheMaxAgeSeconds: PROD ? 60 * 60 : 0,
 
     // Automatically adds <lastmod> from file modification/git dates for static pages
     autoLastmod: true,
