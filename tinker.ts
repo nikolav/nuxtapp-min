@@ -1,2 +1,3 @@
-console.log(122);
+import { params } from "./server/db/connection-params";
 
+console.log({ params });
