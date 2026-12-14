@@ -4045,8 +4045,8 @@ packages:
     resolution: {integrity: sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==}
     engines: {node: '>=20.0.0'}
 
-  seroval@1.9.2:
-    resolution: {integrity: sha512-1aaZepo0ziJKy2adVCNRosQwkXGdmpNgMhHbZsr2fZndMfWDm3gmMZ/QjvEEZFK54+qwOoZymqjCE0FpGhMEsw==}
+  seroval@1.9.3:
+    resolution: {integrity: sha512-m7QUncaWmhcYUdvla2I4v0jFtFe5FyFYNCtoprXpfL4fPG4Ic/cchbW0S0PITKLjSJndRXQJjfK9CVWim/MiVg==}
     engines: {node: '>=20'}
 
   serve-placeholder@2.0.2:
@@ -5914,7 +5914,7 @@ snapshots:
       pkg-types: 2.4.0
       postcss: 8.5.35
       rolldown-string: 0.3.1(rolldown@1.4.0)
-      seroval: 1.9.2
+      seroval: 1.9.3
       std-env: 4.3.0
       tinyglobby: 0.2.17
       ufo: 1.6.4
@@ -9330,7 +9330,7 @@ snapshots:
 
   serialize-javascript@7.1.5: {}
 
-  seroval@1.9.2: {}
+  seroval@1.9.3: {}
 
   serve-placeholder@2.0.2:
     dependencies:
