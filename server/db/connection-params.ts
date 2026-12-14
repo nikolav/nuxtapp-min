@@ -2,12 +2,13 @@ import "dotenv/config";
 import { z } from "zod";
 
 const reProd = /production/i;
-const isProd = [
+
+export const isProd = [
   //
   process.env.NODE_ENV,
 ].some((e) => e && reProd.test(e));
 
-const schemaParams = z
+export const schemaParams = z
   .object({
     NUXT_DATABASE_URL: z.url(),
     NUXT_DATABASE_URL_DEV: z.nullish(z.url()),
