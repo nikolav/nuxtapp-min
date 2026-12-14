@@ -146,19 +146,6 @@ export default defineNuxtConfig({
     prerender: {
       failOnError: true,
     },
-
-    storage: {
-      redis: {
-        driver: "redis",
-        host: process.env.NUXT_REDIS_HOST,
-        port: process.env.NUXT_REDIS_PORT,
-        username: process.env.NUXT_REDIS_USERNAME,
-        password: process.env.NUXT_REDIS_PASSWORD,
-        // base: "nuxt:redis",
-        // db: 0,
-        // tls: {},
-      },
-    },
   },
 
   vite: {
