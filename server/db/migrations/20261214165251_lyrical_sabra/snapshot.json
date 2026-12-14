@@ -2,7 +2,7 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "e9a74dec-c10d-4730-96f8-c86dd88ec25b",
+  "id": "bb528576-05d6-4def-a8e7-b2974f68c62f",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -64,12 +64,12 @@
     {
       "schema": "public",
       "table": "t_main",
-      "name": "content",
-      "type": "text",
+      "name": "data",
+      "type": "json",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
-      "default": null,
+      "default": "'{}'",
       "generated": null,
       "identity": null,
       "entityType": "columns"

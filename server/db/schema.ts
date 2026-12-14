@@ -1,10 +1,12 @@
-// server/db/schema.ts
-import { pgTable, text, timestamp, varchar, uuid } from "drizzle-orm/pg-core";
+import { pgTable, timestamp, varchar, uuid, json } from "drizzle-orm/pg-core";
 
-export const t_main = pgTable("t_main", {
+export const tMain = pgTable("t_main", {
   id: uuid("id").defaultRandom().primaryKey(),
-  key: varchar().notNull().unique(),
-  content: text(),
+
+  key: varchar("key").notNull().unique(),
+  data: json("data").$type<Record<string, unknown>>().notNull().default({}),
+
+  // timestamps
   created_at: timestamp("created_at").defaultNow().notNull(),
   updated_at: timestamp("updated_at")
     .defaultNow()
@@ -12,5 +14,5 @@ export const t_main = pgTable("t_main", {
     .notNull(),
 });
 
-export type Main = typeof t_main.$inferSelect;
-export type NewMain = typeof t_main.$inferInsert;
+export type Main = typeof tMain.$inferSelect;
+export type NewMain = typeof tMain.$inferInsert;
