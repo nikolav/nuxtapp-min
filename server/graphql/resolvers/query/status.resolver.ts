@@ -1,5 +1,6 @@
-export const resolveQStatus = () => ({
-  error: null,
-  ok: true,
-  payload: Date.now(),
-});
+import { res } from "#shared/utils/res/res";
+
+export const resolveQStatus = () =>
+  res({
+    ok: true,
+  });

@@ -8,6 +8,7 @@ export const typeDefs = `
 
   type Query {
     status: JsonData!
+    test(data: JsonData): JsonData!
   }
 
   type Mutation {

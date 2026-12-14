@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useDocs } from "~/composables/docs/use-docs";
+import { useAsyncGraphqlData } from "~/composables/request/use-async-graphql-data";
+import { Q_test } from "~/graphql";
 
 definePageMeta({
   context: {
@@ -17,12 +18,13 @@ definePageMeta({
   },
 });
 
-const { $$ } = useNuxtApp();
 const i18n = useI18n();
 
-const dd = useDocs("foo:1", {
-  get: (item) => <TNullish<string>>item["id"],
-  set: (item, key) => (item["id"] = `${key ?? $$.uuid()}`),
+const d = useAsyncGraphqlData({
+  key: "d9bdeac9-e769-5f77-9702-75e129ff0d34",
+  document: Q_test,
+  variables: { data: "foo1" },
+  immediate: true,
 });
 
 // @@eos
@@ -49,21 +51,9 @@ const dd = useDocs("foo:1", {
       <VBtn @click="i18n.setLocale('sr-cyrl')">sr-cyrl</VBtn>
       <VBtn @click="i18n.setLocale('en')">en</VBtn>
     </div>
-    <AppBoxBase class="t:flex t:gap-x-2 t:px-2 t:*:bg-sky-500 t:*:p-2">
-      <VBtn
-        @click="
-          dd.commit({
-            id: '04adae5f-84ab-4495-9f72-8db87bc8b41a',
-            x: Math.random(),
-          })
-        "
-      >
-        ok
-      </VBtn>
-      <VBtn @click="dd.pull()">pull</VBtn>
-    </AppBoxBase>
+    <button @click="d.refresh()" class="t:p-2 t:bg-indigo-500">refresh</button>
     <small>
-      <pre>{{ dd.data.value }}</pre>
+      <pre>{{ d.data.value }}</pre>
     </small>
   </AppBoxPageWrap>
 </template>
