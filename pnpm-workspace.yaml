@@ -8,3 +8,5 @@ overrides:
 permissions:
   "@nuxtjs/seo":
     skills: true
+  drizzle-kit:
+    skills: true
