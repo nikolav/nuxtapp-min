@@ -8,7 +8,10 @@ import { displayDefaults } from "./app/assets/breakpoints";
 // import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
 
 const SSR = true;
-const PRODUCTION = [process.env.NODE_ENV].some((e) => "production" === e);
+const PRODUCTION = [
+  //
+  process.env.NODE_ENV,
+].some((e) => e && /production/i.test(e));
 
 const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
 const siteUrl = trimEnd_(
@@ -127,6 +130,8 @@ export default defineNuxtConfig({
     // Server-only (overridden by NUXT_* env vars at runtime)
     sessionSecret: "",
     apiSecret: "",
+
+    production: PRODUCTION,
 
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     public: {
