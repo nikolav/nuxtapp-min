@@ -1,0 +1,506 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4337b69f-f783-4669-adef-030fac9c6a2c",
+  "prevIds": [
+    "45cdf67a-f4d4-484b-bdbc-4d82772e21e5"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_assets"
+      ],
+      "writes": [
+        "s|tbl|public.ln_tags_assets",
+        "n|tbl|public.ln_tags_assets",
+        "e|tbl|public.ln_tags_assets",
+        "n|rel|public.ln_tags_assets",
+        "n|type|public.ln_tags_assets",
+        "n|rel|public.ln_tags_assets_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_main"
+      ],
+      "writes": [
+        "s|tbl|public.ln_tags_main",
+        "n|tbl|public.ln_tags_main",
+        "e|tbl|public.ln_tags_main",
+        "n|rel|public.ln_tags_main",
+        "n|type|public.ln_tags_main",
+        "n|rel|public.ln_tags_main_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_assets",
+        "parent_id"
+      ],
+      "writes": [
+        "s|col|public.t_assets.parent_id",
+        "n|col|public.t_assets.parent_id",
+        "e|col|public.t_assets.parent_id"
+      ],
+      "reads": [
+        "n|tbl|public.t_assets",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "t_assets"
+      ],
+      "writes": [
+        "s|fk|public.t_assets.t_assets_parent_id_t_assets_id_fkey",
+        "n|fk|public.t_assets.t_assets_parent_id_t_assets_id_fkey",
+        "e|fk|public.t_assets.t_assets_parent_id_t_assets_id_fkey",
+        "n|con|public.t_assets.t_assets_parent_id_t_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.t_assets",
+        "n|sch|public",
+        "n|tbl|public.t_assets",
+        "n|sch|public",
+        "n|col|public.t_assets.parent_id",
+        "n|col|public.t_assets.id",
+        "e|uniqueness|public.t_assets.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_assets"
+      ],
+      "writes": [
+        "s|fk|public.ln_tags_assets.ln_tags_assets_assets_id_t_assets_id_fkey",
+        "n|fk|public.ln_tags_assets.ln_tags_assets_assets_id_t_assets_id_fkey",
+        "e|fk|public.ln_tags_assets.ln_tags_assets_assets_id_t_assets_id_fkey",
+        "n|con|public.ln_tags_assets.ln_tags_assets_assets_id_t_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_assets",
+        "n|sch|public",
+        "n|tbl|public.t_assets",
+        "n|sch|public",
+        "n|col|public.ln_tags_assets.assets_id",
+        "n|col|public.t_assets.id",
+        "e|uniqueness|public.t_assets.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_assets"
+      ],
+      "writes": [
+        "s|fk|public.ln_tags_assets.ln_tags_assets_tags_id_t_tags_id_fkey",
+        "n|fk|public.ln_tags_assets.ln_tags_assets_tags_id_t_tags_id_fkey",
+        "e|fk|public.ln_tags_assets.ln_tags_assets_tags_id_t_tags_id_fkey",
+        "n|con|public.ln_tags_assets.ln_tags_assets_tags_id_t_tags_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_assets",
+        "n|sch|public",
+        "n|tbl|public.t_tags",
+        "n|sch|public",
+        "n|col|public.ln_tags_assets.tags_id",
+        "n|col|public.t_tags.id",
+        "e|uniqueness|public.t_tags.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_main"
+      ],
+      "writes": [
+        "s|fk|public.ln_tags_main.ln_tags_main_main_id_t_main_id_fkey",
+        "n|fk|public.ln_tags_main.ln_tags_main_main_id_t_main_id_fkey",
+        "e|fk|public.ln_tags_main.ln_tags_main_main_id_t_main_id_fkey",
+        "n|con|public.ln_tags_main.ln_tags_main_main_id_t_main_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_main",
+        "n|sch|public",
+        "n|tbl|public.t_main",
+        "n|sch|public",
+        "n|col|public.ln_tags_main.main_id",
+        "n|col|public.t_main.id",
+        "e|uniqueness|public.t_main.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_main"
+      ],
+      "writes": [
+        "s|fk|public.ln_tags_main.ln_tags_main_tags_id_t_tags_id_fkey",
+        "n|fk|public.ln_tags_main.ln_tags_main_tags_id_t_tags_id_fkey",
+        "e|fk|public.ln_tags_main.ln_tags_main_tags_id_t_tags_id_fkey",
+        "n|con|public.ln_tags_main.ln_tags_main_tags_id_t_tags_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_main",
+        "n|sch|public",
+        "n|tbl|public.t_tags",
+        "n|sch|public",
+        "n|col|public.ln_tags_main.tags_id",
+        "n|col|public.t_tags.id",
+        "e|uniqueness|public.t_tags.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ln_tags_assets",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ln_tags_main",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_assets",
+        "name": "parent_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "assets_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "tags_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "data",
+        "type": "json",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "updated_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "main_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "tags_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "data",
+        "type": "json",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "updated_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_assets",
+        "name": "t_assets_parent_id_t_assets_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "parent_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_assets",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "ln_tags_assets_assets_id_t_assets_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "assets_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_assets",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "ln_tags_assets_tags_id_t_tags_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tags_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_tags",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "ln_tags_main_main_id_t_main_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "main_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_main",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "ln_tags_main_tags_id_t_tags_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tags_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_tags",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_assets",
+        "name": "ln_tags_assets_pkey",
+        "columns": [
+          "tags_id",
+          "assets_id"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_main",
+        "name": "ln_tags_main_pkey",
+        "columns": [
+          "tags_id",
+          "main_id"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

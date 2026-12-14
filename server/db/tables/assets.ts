@@ -1,3 +1,4 @@
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import {
   index,
   json,
@@ -12,6 +13,9 @@ export const assets = pgTable(
   "t_assets",
   {
     id: uuid("id").defaultRandom().primaryKey(),
+    parent_id: uuid("parent_id").references((): AnyPgColumn => assets.id, {
+      onDelete: "set null", // "set null" | "cascade" | "restrict"
+    }),
 
     // search key|slug
     key: varchar("key").unique().notNull(),
