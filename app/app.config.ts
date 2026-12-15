@@ -1,4 +1,6 @@
 export default defineAppConfig({
+  FOO: "BAR",
+
   ui: {
     DEFAULT_TRANSITION: "app-transition-slide-y-r",
   },

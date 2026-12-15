@@ -25,6 +25,8 @@ const dd = useDocs("foo:1", {
   set: (item, key) => (item["id"] = `${key ?? $$.uuid()}`),
 });
 
+const VAR = $$.config("run.public.siteSeoImage");
+
 // @@eos
 </script>
 
@@ -32,6 +34,9 @@ const dd = useDocs("foo:1", {
   <AppBoxPageWrap class="page--index">
     <AppNavLineSimple />
     <h2>page:index</h2>
+    <small>
+      <pre>VAR: [{{ VAR }}]</pre>
+    </small>
     <p>
       <IconX
         class="t:text-sky-500 t:dark:text-red-500"
@@ -51,7 +56,12 @@ const dd = useDocs("foo:1", {
     </div>
     <AppBoxBase class="t:flex t:gap-x-2 t:px-2 t:*:bg-sky-500 t:*:p-2">
       <button
-        @click="dd.commit({ id: '04adae5f-84ab-4495-9f72-8db87bc8b41a', x: Math.random() })"
+        @click="
+          dd.commit({
+            id: '04adae5f-84ab-4495-9f72-8db87bc8b41a',
+            x: Math.random(),
+          })
+        "
       >
         ok
       </button>

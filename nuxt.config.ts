@@ -131,6 +131,7 @@ export default defineNuxtConfig({
     production: PROD,
 
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
+    // NUXT_PUBLIC_...
     public: {
       ssr: SSR,
 

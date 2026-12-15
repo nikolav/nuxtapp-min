@@ -12,7 +12,7 @@ useSubscription(
     .pipe(
       filter(
         (event) =>
-          $$.config("events.EVENT_LOCALE_CHANGE") === event.type &&
+          $$.config("app.events.EVENT_LOCALE_CHANGE") === event.type &&
           !!event.payload,
       ),
       switchMap((event) => of(String(event.payload))),

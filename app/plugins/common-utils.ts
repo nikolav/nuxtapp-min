@@ -2,7 +2,6 @@ import get from "lodash-es/get";
 import isString from "lodash-es/isString";
 import trim from "lodash-es/trim";
 
-import { configItem } from "#shared/utils/config-item/config-item";
 import { onDebug } from "#shared/utils/on-debug/on-debug";
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
@@ -10,6 +9,7 @@ import { isNumeric } from "#shared/utils/is/is-numeric";
 import { isPresent } from "#shared/utils/is/is-present";
 import { uuid } from "#shared/utils/uuid/uuid";
 import { idGen } from "#shared/utils/id-gen/id-gen";
+import { configsItem } from "#shared/utils/configs-item/configs-item";
 
 import { resolved } from "~/utils/obs/resolved";
 
@@ -34,6 +34,7 @@ export default defineNuxtPlugin({
           },
 
           // local
+          configs: configsItem,
           idGen,
           resolved,
           merge: Object.assign(deepmerge(), {
@@ -53,7 +54,7 @@ export default defineNuxtPlugin({
           isNumeric,
           isPresent,
           onDebug,
-          config: configItem,
+          config: configsItem,
         },
       },
     };
