@@ -1,20 +1,14 @@
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
-import {
-  index,
-  json,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-  varchar,
-} from "drizzle-orm/pg-core";
+import { index, json, pgTable, text, uuid, varchar } from "drizzle-orm/pg-core";
 
 import { timestamps } from "./timestamps.mixin";
+import { uuid_primary } from "./uuid-primary.mixin";
 
 export const assets = pgTable(
   "t_assets",
   {
-    id: uuid("id").defaultRandom().primaryKey(),
+    ...uuid_primary,
+
     parent_id: uuid("parent_id").references((): AnyPgColumn => assets.id, {
       onDelete: "set null", // "set null" | "cascade" | "restrict"
     }),

@@ -1,9 +1,10 @@
-import { pgTable, varchar, uuid, json } from "drizzle-orm/pg-core";
+import { pgTable, varchar, json } from "drizzle-orm/pg-core";
 
 import { timestamps } from "./timestamps.mixin";
+import { uuid_primary } from "./uuid-primary.mixin";
 
 export const main = pgTable("t_main", {
-  id: uuid("id").defaultRandom().primaryKey(),
+  ...uuid_primary,
 
   key: varchar("key").notNull().unique(),
   data: json("data").$type<TJsonData>().notNull().default({}),

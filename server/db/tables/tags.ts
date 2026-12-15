@@ -1,9 +1,10 @@
-import { pgTable, varchar, uuid } from "drizzle-orm/pg-core";
+ import { pgTable, varchar } from "drizzle-orm/pg-core";
 
 import { timestamps } from "./timestamps.mixin";
+import { uuid_primary } from "./uuid-primary.mixin";
 
 export const tags = pgTable("t_tags", {
-  id: uuid("id").defaultRandom().primaryKey(),
+  ...uuid_primary,
 
   tag: varchar("tag").unique().notNull(),
 
