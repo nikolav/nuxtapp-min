@@ -9,7 +9,7 @@ const { $$ } = useNuxtApp();
     class="component--AppOverlayScreen"
     fullscreen
     :scrim="false"
-    :transition="$$.config('app.ui.DEFAULT_TRANSITION')"
+    :transition="$$.config('app.ui.DEFAULT_TRANSITION')!"
     :content-props="props.propsContent"
   >
     <VSheet

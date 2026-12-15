@@ -24,7 +24,7 @@ export default defineNuxtPlugin({
     const defaultLocale = $$.config("run.public.defaultLocale");
 
     const vuetify = createVuetify({
-      ssr: $$.config("run.public.ssr"),
+      ssr: !!$$.config("run.public.ssr"),
       blueprint,
 
       // @useDisplay composable configuration options
