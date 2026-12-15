@@ -1,2 +1,3 @@
-console.log(122);
+import { env } from "./shared/env";
 
+console.log({ env });
