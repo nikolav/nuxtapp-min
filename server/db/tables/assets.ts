@@ -9,7 +9,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
-import { timestamps } from "#server/db/mixins/timestamps";
+import { timestamps } from "./timestamps.mixin";
 
 export const assets = pgTable(
   "t_assets",

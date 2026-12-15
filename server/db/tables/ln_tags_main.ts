@@ -7,7 +7,7 @@ import {
 
 import { main } from "./main";
 import { tags } from "./tags";
-import { timestamps } from "#server/db/mixins/timestamps";
+import { timestamps } from "./timestamps.mixin";
 
 export const ln_tags_main = pgTable(
   "ln_tags_main",
