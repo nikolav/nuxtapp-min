@@ -18,6 +18,8 @@ definePageMeta({
   },
 });
 
+const { $$ } = useNuxtApp();
+
 const i18n = useI18n();
 
 const d = useAsyncGraphqlData({
@@ -27,7 +29,7 @@ const d = useAsyncGraphqlData({
   immediate: true,
 });
 
-const VAR = $$.config("run.public.siteSeoImage");
+const VAR = $$.config("run.public.ssr");
 
 // @@eos
 </script>
