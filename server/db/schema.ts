@@ -1,16 +1,9 @@
-// server/db/schema.ts
-import { pgTable, text, timestamp, varchar, uuid } from "drizzle-orm/pg-core";
+export * from "./tables/main";
+export * from "./tables/tags";
+export * from "./tables/assets";
+export * from "./tables/ln_tags_assets";
+export * from "./tables/ln_tags_main";
+export * from "./tables/users";
+export * from "./tables/ln_tags_users";
 
-export const t_main = pgTable("t_main", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  key: varchar().notNull().unique(),
-  content: text(),
-  created_at: timestamp("created_at").defaultNow().notNull(),
-  updated_at: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date())
-    .notNull(),
-});
-
-export type Main = typeof t_main.$inferSelect;
-export type NewMain = typeof t_main.$inferInsert;
+export * from "./tables/relations";

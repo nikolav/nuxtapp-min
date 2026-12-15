@@ -1,6 +1,6 @@
 import { res } from "#shared/utils/res/res";
 import { useDB } from "#server/services/use-db";
-import { t_main } from "#server/db/schema";
+import { main } from "#server/db/schema";
 
 export const resolveQTest = async (_parent: any, args: any) => {
   //
@@ -9,7 +9,7 @@ export const resolveQTest = async (_parent: any, args: any) => {
 
   try {
     const db = useDB();
-    result = await db.select().from(t_main);
+    result = await db.select().from(main);
   } catch (e) {
     error = e;
   }

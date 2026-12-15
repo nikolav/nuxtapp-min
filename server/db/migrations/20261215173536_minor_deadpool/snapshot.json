@@ -1,0 +1,357 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "476d4dcd-0be2-4035-9f49-e9adfcba6c74",
+  "prevIds": [
+    "4337b69f-f783-4669-adef-030fac9c6a2c"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "t_users"
+      ],
+      "writes": [
+        "s|tbl|public.t_users",
+        "n|tbl|public.t_users",
+        "e|tbl|public.t_users",
+        "n|rel|public.t_users",
+        "n|type|public.t_users",
+        "n|rel|public.t_users_pkey",
+        "n|rel|public.t_users_email_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_users"
+      ],
+      "writes": [
+        "s|tbl|public.ln_tags_users",
+        "n|tbl|public.ln_tags_users",
+        "e|tbl|public.ln_tags_users",
+        "n|rel|public.ln_tags_users",
+        "n|type|public.ln_tags_users",
+        "n|rel|public.ln_tags_users_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_users"
+      ],
+      "writes": [
+        "s|fk|public.ln_tags_users.ln_tags_users_users_id_t_users_id_fkey",
+        "n|fk|public.ln_tags_users.ln_tags_users_users_id_t_users_id_fkey",
+        "e|fk|public.ln_tags_users.ln_tags_users_users_id_t_users_id_fkey",
+        "n|con|public.ln_tags_users.ln_tags_users_users_id_t_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_users",
+        "n|sch|public",
+        "n|tbl|public.t_users",
+        "n|sch|public",
+        "n|col|public.ln_tags_users.users_id",
+        "n|col|public.t_users.id",
+        "e|uniqueness|public.t_users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ln_tags_users"
+      ],
+      "writes": [
+        "s|fk|public.ln_tags_users.ln_tags_users_tags_id_t_tags_id_fkey",
+        "n|fk|public.ln_tags_users.ln_tags_users_tags_id_t_tags_id_fkey",
+        "e|fk|public.ln_tags_users.ln_tags_users_tags_id_t_tags_id_fkey",
+        "n|con|public.ln_tags_users.ln_tags_users_tags_id_t_tags_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_users",
+        "n|sch|public",
+        "n|tbl|public.t_tags",
+        "n|sch|public",
+        "n|col|public.ln_tags_users.tags_id",
+        "n|col|public.t_tags.id",
+        "e|uniqueness|public.t_tags.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "t_users",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ln_tags_users",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "email",
+        "type": "varchar",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "password",
+        "type": "varchar",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "updated_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "users_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "tags_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "data",
+        "type": "json",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "updated_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "ln_tags_users_users_id_t_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "users_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "ln_tags_users_tags_id_t_tags_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tags_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "t_tags",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ln_tags_users",
+        "name": "ln_tags_users_pkey",
+        "columns": [
+          "tags_id",
+          "users_id"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "t_users_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "t_users",
+        "name": "t_users_email_key",
+        "nameExplicit": false,
+        "columns": [
+          "email"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}
