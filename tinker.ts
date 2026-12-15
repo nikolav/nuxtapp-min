@@ -1,3 +1,3 @@
-import { params } from "./server/db/connection-params";
+import { env } from "./shared/env";
 
-console.log({ params });
+console.log({ env });

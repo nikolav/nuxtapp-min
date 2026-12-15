@@ -9,6 +9,7 @@ import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
 import { deepmerge } from "#shared/utils/deepmerge/deepmerge";
 import { isNumeric } from "#shared/utils/is/is-numeric";
 import { uuid } from "#shared/utils/uuid/uuid";
+import { idGen } from "#shared/utils/id-gen/id-gen";
 
 import { resolved } from "~/utils/obs/resolved";
 
@@ -33,6 +34,7 @@ export default defineNuxtPlugin({
           },
 
           // local
+          idGen,
           resolved,
           merge: Object.assign(deepmerge(), {
             concat: deepmerge({ arrayMergeStrategy: deepmerge.concat }),
