@@ -21,10 +21,10 @@ export default defineNuxtPlugin({
   dependsOn: ["common-utils", "providers"],
   setup: (nuxtApp) => {
     const { $$ } = useNuxtApp();
-    const defaultLocale = $$.config("public.defaultLocale");
+    const defaultLocale = $$.config("run.public.defaultLocale");
 
     const vuetify = createVuetify({
-      ssr: $$.config("public.ssr"),
+      ssr: !!$$.config("run.public.ssr"),
       blueprint,
 
       // @useDisplay composable configuration options
@@ -95,7 +95,7 @@ export default defineNuxtPlugin({
           activator: "parent",
         },
         VMenu: {
-          transition: $$.config("ui.DEFAULT_TRANSITION"),
+          transition: $$.config("app.ui.DEFAULT_TRANSITION"),
         },
         // <CustomComponent>: {
         //   "foo:1": "bar",
@@ -136,7 +136,7 @@ export default defineNuxtPlugin({
 
     inject(TOKEN_appEmitter$)!
       .pipe(
-        filter((e) => $$.config("events.EVENT_LOCALE_CHANGE") === e.type),
+        filter((e) => $$.config("app.events.EVENT_LOCALE_CHANGE") === e.type),
         map((e) => e.payload),
       )
       .subscribe((locale) => {
