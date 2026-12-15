@@ -14,9 +14,9 @@ export const relations = defineRelations(
   { assets, tags, ln_tags_assets, main, ln_tags_main, users, ln_tags_users },
   (r) => ({
     tags: {
-      users: r.many.assets({
+      users: r.many.users({
         from: r.tags.id.through(r.ln_tags_users.tags_id),
-        to: r.assets.id.through(r.ln_tags_users.users_id),
+        to: r.users.id.through(r.ln_tags_users.users_id),
       }),
       ln_tags_users: r.many.ln_tags_users({
         from: r.tags.id,
