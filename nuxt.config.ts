@@ -120,7 +120,7 @@ export default defineNuxtConfig({
       script: [],
     },
     pageTransition: { name: "app-route-transition-blur", mode: "in-out" },
-    layoutTransition: { name: "app-route-transition-blur" },
+    // layoutTransition: { name: "app-route-transition-blur" },
   },
   css: [
     //
