@@ -25,6 +25,8 @@ const dd = useDocs("foo:1", {
   set: (item, key) => (item["id"] = `${key ?? $$.uuid()}`),
 });
 
+const VAR = $$.config("run.public.siteSeoImage");
+
 // @@eos
 </script>
 
@@ -32,6 +34,9 @@ const dd = useDocs("foo:1", {
   <AppBoxPageWrap class="page--index">
     <AppNavLineSimple />
     <h2>page:index</h2>
+    <small>
+      <pre>VAR: [{{ VAR }}]</pre>
+    </small>
     <p>
       <IconX
         class="t:text-sky-500 t:dark:text-red-500"
