@@ -9,6 +9,8 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+import { timestamps } from "#server/db/mixins/timestamps";
+
 export const assets = pgTable(
   "t_assets",
   {
@@ -38,11 +40,7 @@ export const assets = pgTable(
     // detailed description of the asset
     notes: text("notes"),
 
-    created_at: timestamp("created_at").defaultNow().notNull(),
-    updated_at: timestamp("updated_at")
-      .defaultNow()
-      .$onUpdate(() => new Date())
-      .notNull(),
+    ...timestamps,
   },
   (table) => [
     index("t_assets_name_idx").on(table.name),

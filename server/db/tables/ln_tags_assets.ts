@@ -1,13 +1,8 @@
-import {
-  json,
-  pgTable,
-  primaryKey,
-  timestamp,
-  uuid,
-} from "drizzle-orm/pg-core";
+import { json, pgTable, primaryKey, uuid } from "drizzle-orm/pg-core";
 
 import { assets } from "./assets";
 import { tags } from "./tags";
+import { timestamps } from "#server/db/mixins/timestamps";
 
 export const ln_tags_assets = pgTable(
   "ln_tags_assets",
@@ -21,11 +16,7 @@ export const ln_tags_assets = pgTable(
 
     data: json("data").$type<TJsonData>(),
 
-    created_at: timestamp("created_at").defaultNow().notNull(),
-    updated_at: timestamp("updated_at")
-      .defaultNow()
-      .$onUpdate(() => new Date())
-      .notNull(),
+    ...timestamps,
   },
   (table) => [
     primaryKey({

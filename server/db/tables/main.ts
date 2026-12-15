@@ -1,4 +1,6 @@
-import { pgTable, timestamp, varchar, uuid, json } from "drizzle-orm/pg-core";
+import { pgTable, varchar, uuid, json } from "drizzle-orm/pg-core";
+
+import { timestamps } from "#server/db/mixins/timestamps";
 
 export const main = pgTable("t_main", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -6,12 +8,7 @@ export const main = pgTable("t_main", {
   key: varchar("key").notNull().unique(),
   data: json("data").$type<TJsonData>().notNull().default({}),
 
-  // timestamps
-  created_at: timestamp("created_at").defaultNow().notNull(),
-  updated_at: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date())
-    .notNull(),
+  ...timestamps,
 });
 
 export type TModelMain = typeof main.$inferSelect;

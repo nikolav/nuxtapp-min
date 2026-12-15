@@ -1,15 +1,13 @@
-import { pgTable, timestamp, varchar, uuid } from "drizzle-orm/pg-core";
+import { pgTable, varchar, uuid } from "drizzle-orm/pg-core";
+
+import { timestamps } from "#server/db/mixins/timestamps";
 
 export const tags = pgTable("t_tags", {
   id: uuid("id").defaultRandom().primaryKey(),
 
   tag: varchar("tag").unique().notNull(),
 
-  created_at: timestamp("created_at").defaultNow().notNull(),
-  updated_at: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date())
-    .notNull(),
+  ...timestamps,
 });
 
 export type TModelTags = typeof tags.$inferSelect;
