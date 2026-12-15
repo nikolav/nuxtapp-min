@@ -1,3 +1,3 @@
-import { idGen } from "./shared/utils/id-gen/id-gen";
+import { env } from "./shared/env";
 
-console.log(idGen());
+console.log({ env });
