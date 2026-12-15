@@ -2,7 +2,7 @@ import { json, pgTable, primaryKey, uuid } from "drizzle-orm/pg-core";
 
 import { assets } from "./assets";
 import { tags } from "./tags";
-import { timestamps } from "./timestamps.mixin";
+import { timestamps } from "./mixin.timestamps";
 
 export const ln_tags_assets = pgTable(
   "ln_tags_assets",

@@ -1,7 +1,7 @@
  import { pgTable, varchar } from "drizzle-orm/pg-core";
 
-import { timestamps } from "./timestamps.mixin";
-import { uuid_primary } from "./uuid-primary.mixin";
+import { timestamps } from "./mixin.timestamps";
+import { uuid_primary } from "./mixin.uuid-primary";
 
 export const tags = pgTable("t_tags", {
   ...uuid_primary,
