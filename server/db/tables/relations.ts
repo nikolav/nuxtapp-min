@@ -7,10 +7,22 @@ import { ln_tags_assets } from "./ln_tags_assets";
 import { main } from "./main";
 import { ln_tags_main } from "./ln_tags_main";
 
+import { users } from "./users";
+import { ln_tags_users } from "./ln_tags_users";
+
 export const relations = defineRelations(
-  { assets, tags, ln_tags_assets, main, ln_tags_main },
+  { assets, tags, ln_tags_assets, main, ln_tags_main, users, ln_tags_users },
   (r) => ({
     tags: {
+      users: r.many.assets({
+        from: r.tags.id.through(r.ln_tags_users.tags_id),
+        to: r.assets.id.through(r.ln_tags_users.users_id),
+      }),
+      ln_tags_users: r.many.ln_tags_users({
+        from: r.tags.id,
+        to: r.ln_tags_users.tags_id,
+      }),
+
       assets: r.many.assets({
         from: r.tags.id.through(r.ln_tags_assets.tags_id),
         to: r.assets.id.through(r.ln_tags_assets.assets_id),
@@ -27,6 +39,17 @@ export const relations = defineRelations(
       ln_tags_main: r.many.ln_tags_main({
         from: r.tags.id,
         to: r.ln_tags_main.tags_id,
+      }),
+    },
+
+    users: {
+      tags: r.many.tags({
+        from: r.users.id.through(r.ln_tags_users.users_id),
+        to: r.tags.id.through(r.ln_tags_users.tags_id),
+      }),
+      ln_tags_users: r.many.ln_tags_users({
+        from: r.users.id,
+        to: r.ln_tags_users.users_id,
       }),
     },
 
@@ -81,6 +104,17 @@ export const relations = defineRelations(
       }),
       tag: r.one.tags({
         from: r.ln_tags_main.tags_id,
+        to: r.tags.id,
+      }),
+    },
+
+    ln_tags_users: {
+      user: r.one.users({
+        from: r.ln_tags_users.users_id,
+        to: r.users.id,
+      }),
+      tag: r.one.tags({
+        from: r.ln_tags_users.tags_id,
         to: r.tags.id,
       }),
     },

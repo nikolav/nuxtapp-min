@@ -1,3 +1,3 @@
-import { params } from "./server/db/connection-params";
+import { idGen } from "./shared/utils/id-gen/id-gen";
 
-console.log({ params });
+console.log(idGen());
