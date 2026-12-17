@@ -1,4 +1,6 @@
-export default defineEventHandler(() => ({
-  status: "ok",
-  payload: Date.now(),
-}));
+import { getApp } from "firebase-admin/app";
+
+export default defineEventHandler(() => {
+  const app = getApp();
+  return { status: "ok", payload: app.name };
+});
