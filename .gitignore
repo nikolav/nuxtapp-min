@@ -1,90 +1,83 @@
-# Nuxt / Vite / Build outputs
-.output
-.data
-.nuxt
-.nitro
+._*
+.AppleDouble
 .cache
+.data
+.directory
+.DS_Store
+.env
+.env.*
+.eslintcache
+.fleet
+.idea
+.LSOverride
+.nitro
+.nuxt
+.nyc_output
+.output
+.pnpm-store
+.prettiercache
+.stylelintcache
+.Trash-*
+.vscode/*
+.yarn/*
+*.code-workspace
+*.key
+*.local
+*.log
+*.njsproj
+*.ntvs*
+*.p12
+*.pem
+*.sln
+*.suo
+*.sw?
+*.swo
+*.swp
+*.tsbuildinfo
+*~
+# Cross-platform OS files
+# Editors & IDEs
+# Linux
+# Local env files & Secrets
+# Logs
+# macOS
+# Node & Package managers
+# Nuxt / Vite / Build outputs
+# Testing & Coverage
+# TypeScript & Linter caches
+# VS Code (ignore personal workspace state, keep shared project configs)
+# Windows
+$RECYCLE.BIN/
+blob-report
+coverage
+Desktop.ini
 dist
 dist-ssr
-*.local
-
-# Node & Package managers
+ehthumbs.db
+key-firebase-adminsdk.json
+lerna-debug.log*
+logs
 node_modules
-.pnpm-store
-.yarn/*
+npm-debug.log*
+output-log.txt
+playwright-report
+playwright/.cache
+pnpm-debug.log*
+scp-config.sh
+temp.*
+test-results
+Thumbs.db
+Thumbs.db:encryptable
+vars.env.ts
+yarn-debug.log*
+yarn-error.log*
+
+!.env.example
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
-# TypeScript & Linter caches
-*.tsbuildinfo
-.eslintcache
-.stylelintcache
-.prettiercache
-
-# Testing & Coverage
-coverage
-.nyc_output
-test-results
-playwright-report
-blob-report
-playwright/.cache
-
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# Local env files & Secrets
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-
-# Cross-platform OS files
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-._*
-# Windows
-Thumbs.db
-Thumbs.db:encryptable
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-# Linux
-*~
-.directory
-.Trash-*
-
-# Editors & IDEs
-.fleet
-.idea
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-*.swo
-*.swp
-
-# VS Code (ignore personal workspace state, keep shared project configs)
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-*.code-workspace
-
-output-log.txt
-scp-config.sh
-vars.env.ts
-temp.*
