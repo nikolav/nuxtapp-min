@@ -35,18 +35,6 @@
 *.swp
 *.tsbuildinfo
 *~
-# Cross-platform OS files
-# Editors & IDEs
-# Linux
-# Local env files & Secrets
-# Logs
-# macOS
-# Node & Package managers
-# Nuxt / Vite / Build outputs
-# Testing & Coverage
-# TypeScript & Linter caches
-# VS Code (ignore personal workspace state, keep shared project configs)
-# Windows
 $RECYCLE.BIN/
 blob-report
 coverage
