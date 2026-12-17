@@ -148,6 +148,9 @@ export default defineNuxtConfig({
         api: process.env.ENDPOINT_API,
         graphql: process.env.ENDPOINT_GRAPHQL,
       },
+
+      // firebase cloud messaging vapidKey
+      fcmVapidKey: "",
     },
   },
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useMessagingDeviceToken } from "~/composables/device/use-messaging-device-token";
+
 definePageMeta({
   context: {
     title: "pages.index.title",
@@ -15,6 +17,8 @@ definePageMeta({
   },
 });
 
+const fcm = useMessagingDeviceToken();
+
 // @@eos
 </script>
 
@@ -22,5 +26,14 @@ definePageMeta({
   <AppBoxPageWrap class="page--index">
     <AppNavLineSimple />
     <h2>page:index</h2>
+    <button
+      @click="fcm.destroy$.subscribe()"
+      class="t:p-2 t:bg-sky-200 t:rounded-sm t:shadow"
+    >
+      destroy
+    </button>
+    <small>
+      <pre>fcm tokens: [{{ fcm.tokens.value }}]</pre>
+    </small>
   </AppBoxPageWrap>
 </template>
