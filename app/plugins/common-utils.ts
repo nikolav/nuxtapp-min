@@ -12,6 +12,7 @@ import { idGen } from "#shared/utils/id-gen/id-gen";
 import { configsItem } from "#shared/utils/configs-item/configs-item";
 
 import { resolved } from "~/utils/obs/resolved";
+import { single$ } from "~/utils/obs/single-obs";
 
 export default defineNuxtPlugin({
   enforce: "pre",
@@ -32,6 +33,9 @@ export default defineNuxtPlugin({
           core: {
             cp: Object.assign.bind(Object),
           },
+
+          // observables
+          single$,
 
           // local
           configs: configsItem,
