@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessagingDeviceToken } from "~/composables/device/use-messaging-device-token";
+import { useMessagingDeviceToken$ } from "~/composables/device/use-messaging-device-token-obs";
 
 definePageMeta({
   context: {
@@ -17,7 +17,8 @@ definePageMeta({
   },
 });
 
-const fcm = useMessagingDeviceToken();
+const fcm = useMessagingDeviceToken$();
+const tokens = useObservable(fcm.tokens$);
 
 // @@eos
 </script>
@@ -33,7 +34,7 @@ const fcm = useMessagingDeviceToken();
       destroy
     </button>
     <small>
-      <pre>fcm tokens: [{{ fcm.tokens.value }}]</pre>
+      <pre>fcm tokens: [{{ tokens }}]</pre>
     </small>
   </AppBoxPageWrap>
 </template>

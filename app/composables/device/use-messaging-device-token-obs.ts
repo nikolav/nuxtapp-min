@@ -18,7 +18,7 @@ import { useAppEmitter } from "~/composables/utils/use-app-emitter";
 
 const messagingSupported$ = single$(defer(() => from(isSupported())));
 
-export const useMessagingDeviceToken = () => {
+export const useMessagingDeviceToken$ = () => {
   const { $$ } = useNuxtApp();
   const emitter$ = useAppEmitter();
   const cleanup = useCleanup();
@@ -46,43 +46,40 @@ export const useMessagingDeviceToken = () => {
           }),
       ),
     ),
-    tokens: useObservable(
-      messaging$.pipe(
-        switchMap((messaging) => {
-          const tokens$ = new BehaviorSubject<string[]>([]);
+    tokens$: messaging$.pipe(
+      switchMap((messaging) => {
+        const tokens$ = new BehaviorSubject<string[]>([]);
 
-          cleanup.task(
-            onMessage(messaging, (payload) => {
-              emitter$.next(<TEventApp<TFCMMessagePayload>>{
-                type: $$.config("app.events.EVENT_FMC_MESSAGE"),
-                payload,
-              });
-            }),
-          );
+        cleanup.task(
+          onMessage(messaging, (payload) => {
+            emitter$.next(<TEventApp<TFCMMessagePayload>>{
+              type: $$.config("app.events.EVENT_FMC_MESSAGE"),
+              payload,
+            });
+          }),
+        );
 
-          cleanup.task(
-            onRegistered(messaging, (fid) => {
-              tokens$.next([...tokens$.getValue(), fid]);
-            }),
-          );
+        cleanup.task(
+          onRegistered(messaging, (fid) => {
+            tokens$.next([...tokens$.getValue(), fid]);
+          }),
+        );
 
-          cleanup.task(
-            onUnregistered(messaging, (fid) => {
-              tokens$.next(tokens$.getValue().filter((tok) => fid !== tok));
-            }),
-          );
+        cleanup.task(
+          onUnregistered(messaging, (fid) => {
+            tokens$.next(tokens$.getValue().filter((tok) => fid !== tok));
+          }),
+        );
 
-          return new Observable((observer) => {
-            (async () => {
-              await register(messaging, {
-                vapidKey: `${$$.config("run.public.fcmVapidKey") ?? ""}`,
-              });
-              observer.next(void 0);
-            })();
-          }).pipe(switchMap(() => tokens$));
-        }),
-      ),
-      { initialValue: <string[]>[] },
+        return new Observable((observer) => {
+          (async () => {
+            await register(messaging, {
+              vapidKey: `${$$.config("run.public.fcmVapidKey") ?? ""}`,
+            });
+            observer.next(void 0);
+          })();
+        }).pipe(switchMap(() => tokens$));
+      }),
     ),
   };
 };
