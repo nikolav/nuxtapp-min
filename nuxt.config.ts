@@ -136,6 +136,7 @@ export default defineNuxtConfig({
 
     production: PROD,
 
+
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...
     public: {
@@ -154,6 +155,9 @@ export default defineNuxtConfig({
         api: process.env.ENDPOINT_API,
         graphql: process.env.ENDPOINT_GRAPHQL,
       },
+
+      // firebase cloud messaging vapidKey
+      fcmVapidKey: "",
     },
   },
 
