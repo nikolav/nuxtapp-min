@@ -34,6 +34,12 @@ export default defineNuxtConfig({
     nitro: {
       compressPublicAssets: true,
       noExternals: true,
+      // externals: {
+      //   external: [
+      //     //
+      //     // "firebase-admin",
+      //   ],
+      // },
     },
   },
 
@@ -132,6 +138,7 @@ export default defineNuxtConfig({
     production: PROD,
 
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
+    // NUXT_PUBLIC_...
     public: {
       ssr: SSR,
 
@@ -159,8 +166,67 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    // include dynamic routes
+    "prerender:routes": async (ctx) => {
+      // posts.forEach((post) => ctx.routes.add(getPath(post)));
+    },
+  },
+
+  // @@VITE ⚡
+  // @@VITE 💚
   vite: {
     plugins: [tailwindcssVite()],
+    // server: {
+    //   watch: {
+    //     ignored: [
+    //       "**/.git/**",
+    //       "**/node_modules/**",
+    //       "**/.nuxt/**",
+    //       "**/.output/**",
+    //       "**/dist/**",
+    //     ],
+    //     usePolling: true,
+    //     interval: 100,
+    //   },
+    //   ws: {
+    //     // helps when localhost/ipv6 gets weird
+    //     protocol: "ws",
+    //     host: "localhost",
+    //   },
+    // },
+    build: {
+      chunkSizeWarningLimit: 1024,
+      cssMinify: false,
+      rollupOptions: {
+        output: {
+          manualChunks: (id: any) => {
+            if (!id.includes("node_modules")) return;
+
+            // big deps standalone
+            // if (id.includes("/firebase/")) return "firebase";
+            // if (id.includes("/vuetify/") || id.includes("/@mdi/")) return "ui";
+
+            return;
+          },
+        },
+      },
+    },
+    // global scss injection for all preprocessed .scss files
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData:
+            '@use "~/assets/styles/preprocessor-defaults-overrides.scss" as *;',
+        },
+      },
+    },
+  },
+
+  vue: {
+    compilerOptions: {
+      isCustomElement: (tag) => ["suspense"].includes(tag),
+    },
   },
 
   experimental: {
