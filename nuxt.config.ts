@@ -39,6 +39,12 @@ export default defineNuxtConfig({
     nitro: {
       compressPublicAssets: true,
       noExternals: true,
+      // externals: {
+      //   external: [
+      //     //
+      //     // "firebase-admin",
+      //   ],
+      // },
     },
   },
 
