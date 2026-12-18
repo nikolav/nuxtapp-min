@@ -78,7 +78,7 @@ export const useMessagingDeviceToken$ = () => {
         return new Observable((observer) => {
           (async () => {
             await register(messaging, {
-              vapidKey: $$.config<string>("run.public.fcmVapidKey")!,
+              vapidKey: $$.config<string>("run.public.fcmVapidKey"),
             });
             observer.next(void 0);
             observer.complete();
