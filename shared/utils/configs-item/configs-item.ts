@@ -16,10 +16,13 @@ const config = (key: TKConfigs) => configs[key]();
 
 // app.foo.bar -> useAppConfig.foo.bar
 // run.foo.bar -> useRuntimeConfig.foo.bar
-export const configsItem = (configSrcPath: string, DEFAULT?: unknown) => {
+export const configsItem = <T = unknown>(
+  configSrcPath: string,
+  DEFAULT?: T,
+): TOptional<T> => {
   try {
     const [_m, src, path] = schemaInput.parse(configSrcPath).match(reSrcPath)!;
-    return get_(config(<TKConfigs>src), path!, DEFAULT);
+    return <TOptional<T>>get_(config(<TKConfigs>src), path!, DEFAULT);
   } catch (error) {
     onDebug({ "*:config:get": error });
   }
