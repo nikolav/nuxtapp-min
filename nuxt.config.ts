@@ -166,6 +166,15 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    // include dynamic routes
+    "prerender:routes": async (ctx) => {
+      // posts.forEach((post) => ctx.routes.add(getPath(post)));
+    },
+  },
+
+  // @@VITE ⚡
+  // @@VITE 💚
   vite: {
     plugins: [tailwindcssVite()],
     // server: {
@@ -193,12 +202,30 @@ export default defineNuxtConfig({
         output: {
           manualChunks: (id: any) => {
             if (!id.includes("node_modules")) return;
+
             // big deps standalone
             if (id.includes("/firebase/")) return "firebase";
+            // if (id.includes("/vuetify/") || id.includes("/@mdi/")) return "ui";
+
             return;
           },
         },
       },
+    },
+    // global scss injection for all preprocessed .scss files
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData:
+            '@use "~/assets/styles/preprocessor-defaults-overrides.scss" as *;',
+        },
+      },
+    },
+  },
+
+  vue: {
+    compilerOptions: {
+      isCustomElement: (tag) => ["suspense"].includes(tag),
     },
   },
 
