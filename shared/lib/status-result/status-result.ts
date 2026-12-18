@@ -10,7 +10,7 @@ export class StatusResult<TResult = unknown, TError = unknown> {
   dump(schemaDump: ZodType = schemaStatusResultDump) {
     return schemaDump.parse(this);
   }
-  static init(result: unknown, error: unknown) {
+  static init(result: unknown, error: unknown = null) {
     return new StatusResult(result, error);
   }
 }

@@ -42,6 +42,7 @@ export const useMessagingDeviceToken$ = () => {
               await unregister(messaging);
               await cleanup.run();
               observer.next(void 0);
+              observer.complete();
             })();
           }),
       ),
@@ -77,6 +78,7 @@ export const useMessagingDeviceToken$ = () => {
               vapidKey: `${$$.config("run.public.fcmVapidKey") ?? ""}`,
             });
             observer.next(void 0);
+            observer.complete();
           })();
         }).pipe(switchMap(() => tokens$));
       }),

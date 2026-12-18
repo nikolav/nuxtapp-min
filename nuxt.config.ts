@@ -130,9 +130,6 @@ export default defineNuxtConfig({
 
     production: PROD,
 
-    creds: {
-      firebaseAdmin: "",
-    },
 
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...

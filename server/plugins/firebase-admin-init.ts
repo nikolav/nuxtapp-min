@@ -1,9 +1,6 @@
-import { initializeApp, cert } from "firebase-admin/app";
+import { useApp } from "#server/services/firebase/firebse";
 
 export default defineNitroPlugin((nitroapp) => {
-  const app = initializeApp({
-    credential: cert(JSON.parse(useRuntimeConfig().creds.firebaseAdmin)),
-  });
-
+  const app = useApp();
   void app;
 });
