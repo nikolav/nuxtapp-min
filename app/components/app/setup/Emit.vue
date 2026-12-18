@@ -9,20 +9,20 @@ const emitter$ = useAppEmitter();
 
 watchEffect(() => {
   emitter$.next(<TEventApp>{
-    type: $$.config("events.EVENT_LOCALE_CHANGE"),
+    type: $$.config("app.events.EVENT_LOCALE_CHANGE"),
     payload: i18n.locale.value,
   });
 });
 
 watchEffect(() => {
   emitter$.next(<TEventApp>{
-    type: $$.config("events.EVENT_PREFERRED_DARK"),
+    type: $$.config("app.events.EVENT_PREFERRED_DARK"),
     payload: preferredDark.value,
   });
 });
 
 onNuxtReady(async () => {
-  emitter$.next(<TEventApp>{ type: $$.config("events.EVENT_NUXT_READY") });
+  emitter$.next(<TEventApp>{ type: $$.config("app.events.EVENT_NUXT_READY") });
 });
 
 // @@eos

@@ -12,7 +12,7 @@ const emitter$ = useAppEmitter();
 
 const preferredDarkClass = useObservable(
   emitter$.pipe(
-    filter((event) => $$.config("events.EVENT_PREFERRED_DARK") === event.type),
+    filter((event) => $$.config("app.events.EVENT_PREFERRED_DARK") === event.type),
     map((event) => (true === event.payload ? darkRootClass : "")),
   ),
 );
