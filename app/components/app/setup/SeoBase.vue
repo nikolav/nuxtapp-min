@@ -25,7 +25,7 @@ useSeoMeta({
   ogTitle: title,
   description,
   ogDescription: description,
-  ogImage: <string>$$.config("run.public.siteSeoImage", ""),
+  ogImage: $$.config("run.public.siteSeoImage", ""),
   twitterCard: "summary_large_image",
 });
 

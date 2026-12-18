@@ -49,7 +49,7 @@ export const useMessagingDeviceToken$ = () => {
     ),
     tokens$: messaging$.pipe(
       switchMap((messaging) => {
-        const tokens$ = new BehaviorSubject<string[]>([]);
+        const tokens$ = new BehaviorSubject<Record<string, string>>({});
 
         cleanup.task(
           onMessage(messaging, (payload) => {
@@ -62,20 +62,23 @@ export const useMessagingDeviceToken$ = () => {
 
         cleanup.task(
           onRegistered(messaging, (fid) => {
-            tokens$.next([...tokens$.getValue(), fid]);
+            tokens$.next({
+              ...tokens$.getValue(),
+              ...{ [fid]: new Date().toISOString() },
+            });
           }),
         );
 
         cleanup.task(
           onUnregistered(messaging, (fid) => {
-            tokens$.next(tokens$.getValue().filter((tok) => fid !== tok));
+            tokens$.next($$.omit({ ...tokens$.getValue() }, [fid]));
           }),
         );
 
         return new Observable((observer) => {
           (async () => {
             await register(messaging, {
-              vapidKey: `${$$.config("run.public.fcmVapidKey") ?? ""}`,
+              vapidKey: $$.config<string>("run.public.fcmVapidKey")!,
             });
             observer.next(void 0);
             observer.complete();

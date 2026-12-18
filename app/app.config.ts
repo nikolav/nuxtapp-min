@@ -7,6 +7,7 @@ export default defineAppConfig({
 
   key: {
     KEY_LOCALE_SAVED: "KEY_LOCALE_SAVED:2b2e3b7e-cc5a-5cb5-88c7-e8dcf5617cd9",
+    DEVICE_ID: "DEVICE_ID:bb493c77-3955-5b6d-9520-dcba9a68f2a3",
   },
 
   events: {

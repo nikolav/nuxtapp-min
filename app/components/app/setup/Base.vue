@@ -10,6 +10,8 @@ useSubscription(
   }),
 );
 
+useLocalStorage($$.config<string>("app.key.DEVICE_ID")!, () => $$.uuid());
+
 // @@eos
 </script>
 
