@@ -13,10 +13,10 @@
     "postinstall": "nuxt prepare",
     "rebuild:clean": "bash ./rebuild-clean.sh ",
     "rebuild:clean:log": "pnpm rebuild:clean > ./output-log.txt 2>&1 ",
-    "tinker": "tsx tinker.ts ",
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "tinker": "tsx tinker.ts "
   },
   "dependencies": {
     "@date-io/dayjs": "^3.2.0",
