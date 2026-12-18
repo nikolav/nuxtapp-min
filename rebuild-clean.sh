@@ -6,7 +6,7 @@ rm -rf .nuxt .output .data .nitro .cache dist node_modules/.vite node_modules
 
 echo "🧾 Re-resolving deps + regenerating pnpm-lock.yaml..."
 rm -f pnpm-lock.yaml
-pnpm install --no-frozen-lockfile
+pnpm install --no-frozen-lockfile --force
 
 echo "⚙️ Preparing Nuxt..."
 pnpm postinstall

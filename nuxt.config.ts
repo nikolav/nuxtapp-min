@@ -38,7 +38,14 @@ export default defineNuxtConfig({
   $production: {
     nitro: {
       compressPublicAssets: true,
-      noExternals: true,
+      // noExternals: true,
+      externals: {
+        external: [
+          //
+          "firebase-admin",
+          // "postgres",
+        ],
+      },
     },
   },
 
@@ -136,7 +143,6 @@ export default defineNuxtConfig({
 
     production: PROD,
 
-
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...
     public: {
@@ -231,7 +237,7 @@ export default defineNuxtConfig({
             if (!id.includes("node_modules")) return;
 
             // big deps standalone
-            // if (id.includes("/firebase/")) return "firebase";
+            if (id.includes("/firebase/")) return "firebase";
             if (id.includes("/vuetify/") || id.includes("/@mdi/")) return "ui";
 
             return;

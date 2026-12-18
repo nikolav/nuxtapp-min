@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useMessagingDeviceToken$ } from "~/composables/device/use-messaging-device-token-obs";
+
 definePageMeta({
   context: {
     title: "pages.index.title",
@@ -15,6 +17,9 @@ definePageMeta({
   },
 });
 
+const fcm = useMessagingDeviceToken$();
+const tokens = useObservable(fcm.tokens$);
+
 // @@eos
 </script>
 
@@ -23,6 +28,7 @@ definePageMeta({
     <AppNavLineSimple />
     <div class="t:text-2xl t:text-center t:p-5">
       <pre>🚧</pre>
+      <pre>tokens: [{{ tokens }}]</pre>
     </div>
   </AppBoxPageWrap>
 </template>
