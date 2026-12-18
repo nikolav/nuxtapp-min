@@ -33,13 +33,13 @@ export default defineNuxtConfig({
   $production: {
     nitro: {
       compressPublicAssets: true,
-      noExternals: true,
-      // externals: {
-      //   external: [
-      //     //
-      //     // "firebase-admin",
-      //   ],
-      // },
+      // noExternals: true,
+      externals: {
+        external: [
+          //
+          "firebase-admin",
+        ],
+      },
     },
   },
 
@@ -136,7 +136,6 @@ export default defineNuxtConfig({
 
     production: PROD,
 
-
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...
     public: {
@@ -169,6 +168,38 @@ export default defineNuxtConfig({
 
   vite: {
     plugins: [tailwindcssVite()],
+    // server: {
+    //   watch: {
+    //     ignored: [
+    //       "**/.git/**",
+    //       "**/node_modules/**",
+    //       "**/.nuxt/**",
+    //       "**/.output/**",
+    //       "**/dist/**",
+    //     ],
+    //     usePolling: true,
+    //     interval: 100,
+    //   },
+    //   ws: {
+    //     // helps when localhost/ipv6 gets weird
+    //     protocol: "ws",
+    //     host: "localhost",
+    //   },
+    // },
+    build: {
+      chunkSizeWarningLimit: 1024,
+      cssMinify: false,
+      rollupOptions: {
+        output: {
+          manualChunks: (id: any) => {
+            if (!id.includes("node_modules")) return;
+            // big deps standalone
+            if (id.includes("/firebase/")) return "firebase";
+            return;
+          },
+        },
+      },
+    },
   },
 
   experimental: {
