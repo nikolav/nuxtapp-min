@@ -43,11 +43,11 @@ export default defineNuxtPlugin({
           },
 
           // observables
+          to$,
           single$,
 
           // local
           res: StatusResult.init.bind(StatusResult),
-          to$,
           idGen,
           resolved,
           merge: Object.assign(deepmerge(), {

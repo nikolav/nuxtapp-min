@@ -42,7 +42,6 @@ Desktop.ini
 dist
 dist-ssr
 ehthumbs.db
-key-firebase-adminsdk.json
 lerna-debug.log*
 logs
 node_modules
@@ -59,6 +58,8 @@ Thumbs.db:encryptable
 vars.env.ts
 yarn-debug.log*
 yarn-error.log*
+
+*.credentials.json
 
 !.env.example
 !.vscode/extensions.json
