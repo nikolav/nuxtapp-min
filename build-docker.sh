@@ -13,7 +13,6 @@ PNPM_HOME_DIR="/root/.local/share/pnpm"
 
 docker run --rm --init \
   -e CI=true \
-  -e NODE_ENV=production \
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
   -e NPM_CONFIG_FETCH_RETRIES=5 \
   -e NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000 \
