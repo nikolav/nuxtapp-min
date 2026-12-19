@@ -29,5 +29,5 @@ export const resolveQTest = async (_parent: any, args: any) => {
     error = e;
   }
 
-  return res({ fid, result, messageId }, error);
+  return res({ messageId, result }, error);
 };

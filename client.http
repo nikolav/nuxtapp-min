@@ -1,15 +1,15 @@
 
 ### https://demo.nikolav.rs
 
-GET http://localhost:3000/healthz
+GET https://demo.nikolav.rs/healthz
 
 ###
 
-GET http://localhost:3000/api/hello
+GET https://demo.nikolav.rs/api/hello
 
 ###
 
-POST http://localhost:3000/api/graphql
+POST https://demo.nikolav.rs/api/graphql
 Content-Type: application/json
 Accept: application/json
 
