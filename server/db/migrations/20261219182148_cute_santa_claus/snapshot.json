@@ -1,0 +1,377 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ce50bea1-c0aa-4258-9462-426c6d8c6217",
+  "prevIds": [
+    "476d4dcd-0be2-4035-9f49-e9adfcba6c74"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_main",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_main.created_at.type",
+        "s|colprop|public.t_main.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_main",
+        "n|sch|public",
+        "n|col|public.t_main.created_at"
+      ],
+      "sqlHash": "f560814e259021a7"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_main",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_main.updated_at.type",
+        "s|colprop|public.t_main.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_main",
+        "n|sch|public",
+        "n|col|public.t_main.updated_at"
+      ],
+      "sqlHash": "c6ddfd00740c862b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_tags",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_tags.created_at.type",
+        "s|colprop|public.t_tags.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_tags",
+        "n|sch|public",
+        "n|col|public.t_tags.created_at"
+      ],
+      "sqlHash": "9a010301d7d6185e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_tags",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_tags.updated_at.type",
+        "s|colprop|public.t_tags.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_tags",
+        "n|sch|public",
+        "n|col|public.t_tags.updated_at"
+      ],
+      "sqlHash": "bd26a82daa2fbdf7"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_assets",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_assets.created_at.type",
+        "s|colprop|public.t_assets.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_assets",
+        "n|sch|public",
+        "n|col|public.t_assets.created_at"
+      ],
+      "sqlHash": "2b5bc355712752a6"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_assets",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_assets.updated_at.type",
+        "s|colprop|public.t_assets.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_assets",
+        "n|sch|public",
+        "n|col|public.t_assets.updated_at"
+      ],
+      "sqlHash": "77ae6743ebb05a70"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ln_tags_assets",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.ln_tags_assets.created_at.type",
+        "s|colprop|public.ln_tags_assets.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_assets",
+        "n|sch|public",
+        "n|col|public.ln_tags_assets.created_at"
+      ],
+      "sqlHash": "e84e748c624e160b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ln_tags_assets",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.ln_tags_assets.updated_at.type",
+        "s|colprop|public.ln_tags_assets.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_assets",
+        "n|sch|public",
+        "n|col|public.ln_tags_assets.updated_at"
+      ],
+      "sqlHash": "5a69e2a4d443513d"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ln_tags_main",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.ln_tags_main.created_at.type",
+        "s|colprop|public.ln_tags_main.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_main",
+        "n|sch|public",
+        "n|col|public.ln_tags_main.created_at"
+      ],
+      "sqlHash": "510ebc45f2797711"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ln_tags_main",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.ln_tags_main.updated_at.type",
+        "s|colprop|public.ln_tags_main.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_main",
+        "n|sch|public",
+        "n|col|public.ln_tags_main.updated_at"
+      ],
+      "sqlHash": "73cf8de7b80735b9"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_users",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_users.updated_at.type",
+        "s|colprop|public.t_users.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_users",
+        "n|sch|public",
+        "n|col|public.t_users.updated_at"
+      ],
+      "sqlHash": "42bf5da3f0078bb6"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "t_users",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.t_users.created_at.type",
+        "s|colprop|public.t_users.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.t_users",
+        "n|sch|public",
+        "n|col|public.t_users.created_at"
+      ],
+      "sqlHash": "215a81c5b363394b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ln_tags_users",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.ln_tags_users.updated_at.type",
+        "s|colprop|public.ln_tags_users.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_users",
+        "n|sch|public",
+        "n|col|public.ln_tags_users.updated_at"
+      ],
+      "sqlHash": "cd8c4804a747195d"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ln_tags_users",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.ln_tags_users.created_at.type",
+        "s|colprop|public.ln_tags_users.created_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.ln_tags_users",
+        "n|sch|public",
+        "n|col|public.ln_tags_users.created_at"
+      ],
+      "sqlHash": "eb2e333e345e61ba"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_main\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_main\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_tags\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_tags\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_assets\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_assets\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"ln_tags_assets\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"ln_tags_assets\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"ln_tags_main\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"ln_tags_main\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_users\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"t_users\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"ln_tags_users\",\"updated_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"ln_tags_users\",\"created_at\"]",
+      "set": {
+        "type": "timestamp(3)"
+      }
+    }
+  ]
+}
