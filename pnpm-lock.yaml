@@ -78,6 +78,9 @@ importers:
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
+      nodemailer:
+        specifier: ^10.6.7
+        version: 10.6.7
       nuxt:
         specifier: ^4.7.1
         version: 4.7.1(66c2a9fd906e121704f4fad39fb08179)
@@ -4467,6 +4470,10 @@ packages:
   node-releases@2.0.70:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
+
+  nodemailer@10.6.7:
+    resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
+    engines: {node: '>=20.0.0'}
 
   nopt@8.1.0:
     resolution: {integrity: sha512-ieGu42u/Qsa4TFktmaKEwM6MQH0pOWnaB3htzh0JRtx84+Mebc0cbZYN5bC+6WTZ4+77xrL9Pn5m7CV6VIkV7A==}
@@ -10289,6 +10296,8 @@ snapshots:
   node-mock-http@1.0.5: {}
 
   node-releases@2.0.70: {}
+
+  nodemailer@10.6.7: {}
 
   nopt@8.1.0:
     dependencies:

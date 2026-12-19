@@ -155,6 +155,17 @@ export default defineNuxtConfig({
 
     databaseUrl: "",
 
+    mail: {
+      transport: {
+        smtp: {
+          host: "",
+          port: undefined,
+          user: "",
+          pass: "",
+        },
+      },
+    },
+
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...
     public: {
@@ -222,8 +233,9 @@ export default defineNuxtConfig({
     // write .output/package.json of external deps
     // (install at host for runtime)
     async close(nuxtapp) {
-      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
+      if (!PROD) return;
       if (isEmpty_(BUILD_OPTIONS.externals)) return;
+      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
 
       const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
 
