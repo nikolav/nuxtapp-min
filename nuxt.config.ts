@@ -152,6 +152,8 @@ export default defineNuxtConfig({
       siteName,
       siteDescription,
       siteSeoImage: "",
+      siteSeoImageW: "",
+      siteSeoImageH: "",
 
       siteUrl,
       apiUrl: PROD ? process.env.API_URL : process.env.API_URL_DEV,
@@ -229,7 +231,7 @@ export default defineNuxtConfig({
     // },
     build: {
       chunkSizeWarningLimit: 1024,
-      cssMinify: false,
+      // cssMinify: false,
       rollupOptions: {
         output: {
           manualChunks: (id: any) => {
@@ -453,7 +455,7 @@ export default defineNuxtConfig({
   },
   seo: {
     automaticDefaults: true,
-    automaticOgAndTwitterTags: true,
+    automaticOgAndTwitterTags: false,
     canonicalQueryWhitelist: ["page", "sort", "filter", "q"],
     redirectToCanonicalSiteUrl: PROD,
   },

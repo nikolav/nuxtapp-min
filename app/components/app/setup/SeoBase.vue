@@ -22,11 +22,12 @@ useHead(() => ({
 
 useSeoMeta({
   title,
-  ogTitle: title,
   description,
+  ogTitle: title,
   ogDescription: description,
   ogImage: $$.config("run.public.siteSeoImage"),
-  twitterCard: "summary_large_image",
+  ogImageWidth: $$.config("run.public.siteSeoImageW"),
+  ogImageHeight: $$.config("run.public.siteSeoImageH"),
 });
 
 // @@eos
