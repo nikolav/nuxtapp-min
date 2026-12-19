@@ -1,7 +1,13 @@
-import tailwindcssVite from "@tailwindcss/vite";
+import { resolve } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+
 import trimEnd_ from "lodash-es/trimEnd";
 import pick_ from "lodash-es/pick";
+import isEmpty_ from "lodash-es/isEmpty";
 
+import tailwindcssVite from "@tailwindcss/vite";
+
+import BUILD_OPTIONS from "./build-options.json";
 import ICONS from "./app/assets/icons-client.json";
 import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
@@ -31,14 +37,20 @@ export default defineNuxtConfig({
   },
 
   $production: {
+    sourcemap: {
+      client: false,
+      server: false,
+    },
+
     nitro: {
       compressPublicAssets: true,
-      // noExternals: true,
+      noExternals: true,
       externals: {
-        external: [
-          //
-          "firebase-admin",
-        ],
+        external: BUILD_OPTIONS.externals,
+      },
+      rollupConfig: {
+        external: (id) =>
+          BUILD_OPTIONS.externals.some((name) => id.startsWith(name)),
       },
     },
   },
@@ -136,6 +148,8 @@ export default defineNuxtConfig({
 
     production: PROD,
 
+    databaseUrl: "",
+
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...
     public: {
@@ -170,6 +184,32 @@ export default defineNuxtConfig({
     // include dynamic routes
     "prerender:routes": async (ctx) => {
       // posts.forEach((post) => ctx.routes.add(getPath(post)));
+    },
+
+    // write .output/package.json of external deps
+    // (install at host for runtime)
+    async close(nuxtapp) {
+      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
+      if (isEmpty_(BUILD_OPTIONS.externals)) return;
+
+      const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
+
+      writeFileSync(
+        resolve(".output/package.json"),
+        JSON.stringify(
+          {
+            name: `${pkg.name ?? "app"}-prod`,
+            type: "module",
+            private: true,
+            scripts: {
+              start: "node ./server/index.mjs",
+            },
+            dependencies: pick_(pkg.dependencies, BUILD_OPTIONS.externals),
+          },
+          null,
+          2,
+        ) + "\n",
+      );
     },
   },
 
