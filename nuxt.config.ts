@@ -1,23 +1,27 @@
-import tailwindcssVite from "@tailwindcss/vite";
+import { resolve } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+
 import trimEnd_ from "lodash-es/trimEnd";
 import pick_ from "lodash-es/pick";
+import isEmpty_ from "lodash-es/isEmpty";
 
+import tailwindcssVite from "@tailwindcss/vite";
+
+import BUILD_OPTIONS from "./build-options.json";
 import ICONS from "./app/assets/icons-client.json";
 import ROUTES from "./app/assets/routes-prerender.json";
 import { displayDefaults } from "./app/assets/breakpoints";
 // import { parseBoolean } from "./shared/utils/parse-boolean/parse-boolean";
 
 const SSR = true;
-const PRODUCTION = [
+const PROD = [
   //
   process.env.NODE_ENV,
 ].some((e) => e && /production/i.test(e));
 
 const defaultLocale = process.env.NUXT_PUBLIC_DEFAULT_LOCALE ?? "sr";
 const siteUrl = trimEnd_(
-  PRODUCTION
-    ? process.env.NUXT_PUBLIC_SITE_URL
-    : process.env.NUXT_PUBLIC_SITE_URL_DEV,
+  PROD ? process.env.SITE_URL : process.env.SITE_URL_DEV,
   "/",
 );
 const siteName = process.env.NUXT_PUBLIC_SITE_NAME ?? "Nuxt App";
@@ -33,9 +37,21 @@ export default defineNuxtConfig({
   },
 
   $production: {
+    sourcemap: {
+      client: false,
+      server: false,
+    },
+
     nitro: {
       compressPublicAssets: true,
       noExternals: true,
+      externals: {
+        external: BUILD_OPTIONS.externals,
+      },
+      rollupConfig: {
+        external: (id) =>
+          BUILD_OPTIONS.externals.some((name) => id.startsWith(name)),
+      },
     },
   },
 
@@ -131,17 +147,28 @@ export default defineNuxtConfig({
     sessionSecret: "",
     apiSecret: "",
 
-    production: PRODUCTION,
+    production: PROD,
+
+    databaseUrl: "",
 
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
+    // NUXT_PUBLIC_...
     public: {
       ssr: SSR,
+
       defaultLocale,
-      siteUrl,
+
       siteName,
       siteDescription,
-      apiBase: process.env.NUXT_PUBLIC_API_BASE,
-      siteSeoImage: process.env.NUXT_PUBLIC_SITE_SEO_IMAGE,
+      siteSeoImage: "",
+
+      siteUrl,
+      apiUrl: PROD ? process.env.API_URL : process.env.API_URL_DEV,
+
+      endpoint: {
+        api: process.env.ENDPOINT_API,
+        graphql: process.env.ENDPOINT_GRAPHQL,
+      },
     },
   },
 
@@ -153,8 +180,93 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    // include dynamic routes
+    "prerender:routes": async (ctx) => {
+      // posts.forEach((post) => ctx.routes.add(getPath(post)));
+    },
+
+    // write .output/package.json of external deps
+    // (install at host for runtime)
+    async close(nuxtapp) {
+      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
+      if (isEmpty_(BUILD_OPTIONS.externals)) return;
+
+      const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
+
+      writeFileSync(
+        resolve(".output/package.json"),
+        JSON.stringify(
+          {
+            name: `${pkg.name ?? "app"}-prod`,
+            type: "module",
+            private: true,
+            scripts: {
+              start: "node ./server/index.mjs",
+            },
+            dependencies: pick_(pkg.dependencies, BUILD_OPTIONS.externals),
+          },
+          null,
+          2,
+        ) + "\n",
+      );
+    },
+  },
+
+  // @@VITE ⚡
+  // @@VITE 💚
   vite: {
     plugins: [tailwindcssVite()],
+    // server: {
+    //   watch: {
+    //     ignored: [
+    //       "**/.git/**",
+    //       "**/node_modules/**",
+    //       "**/.nuxt/**",
+    //       "**/.output/**",
+    //       "**/dist/**",
+    //     ],
+    //     usePolling: true,
+    //     interval: 100,
+    //   },
+    //   ws: {
+    //     // helps when localhost/ipv6 gets weird
+    //     protocol: "ws",
+    //     host: "localhost",
+    //   },
+    // },
+    build: {
+      chunkSizeWarningLimit: 1024,
+      cssMinify: false,
+      rollupOptions: {
+        output: {
+          manualChunks: (id: any) => {
+            if (!id.includes("node_modules")) return;
+
+            // big deps standalone
+            // if (id.includes("/firebase/")) return "firebase";
+            // if (id.includes("/vuetify/") || id.includes("/@mdi/")) return "ui";
+
+            return;
+          },
+        },
+      },
+    },
+    // global scss injection for all preprocessed .scss files
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData:
+            '@use "~/assets/styles/preprocessor-defaults-overrides.scss" as *;',
+        },
+      },
+    },
+  },
+
+  vue: {
+    compilerOptions: {
+      isCustomElement: (tag) => ["suspense"].includes(tag),
+    },
   },
 
   experimental: {
@@ -271,7 +383,7 @@ export default defineNuxtConfig({
 
       // only send hsts over https in production so local http dev is never locked
       strictTransportSecurity:
-        PRODUCTION && isHttps
+        PROD && isHttps
           ? { maxAge: 15552000, includeSubdomains: true, preload: false }
           : false,
 
@@ -314,14 +426,14 @@ export default defineNuxtConfig({
     name: siteName,
     description: siteDescription,
     trailingSlash: false,
-    indexable: PRODUCTION,
+    indexable: PROD,
   },
   robots: {
     // Only cache robots.txt in production
-    cacheControl: PRODUCTION ? "max-age=14400, must-revalidate" : false,
+    cacheControl: PROD ? "max-age=14400, must-revalidate" : false,
 
     // Block common non-SEO / utility paths in production; block everything in staging/dev
-    groups: PRODUCTION
+    groups: PROD
       ? [
           {
             userAgent: ["*"],
@@ -339,7 +451,7 @@ export default defineNuxtConfig({
     automaticDefaults: true,
     automaticOgAndTwitterTags: true,
     canonicalQueryWhitelist: ["page", "sort", "filter", "q"],
-    redirectToCanonicalSiteUrl: PRODUCTION,
+    redirectToCanonicalSiteUrl: PROD,
   },
   sitemap: {
     // # Enable only if all routes are static/prerendered (disables runtime sitemap generation);
@@ -347,7 +459,7 @@ export default defineNuxtConfig({
     zeroRuntime: true,
 
     // Runtime caching (ignored if zeroRuntime is true)
-    cacheMaxAgeSeconds: PRODUCTION ? 60 * 60 : 0,
+    cacheMaxAgeSeconds: PROD ? 60 * 60 : 0,
 
     // Automatically adds <lastmod> from file modification/git dates for static pages
     autoLastmod: true,

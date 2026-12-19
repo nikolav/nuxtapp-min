@@ -1,10 +1,6 @@
 import type { ZodType } from "zod";
-import { z } from "zod";
 
-const schemaStatusResultDump = z.object({
-  error: z.unknown(),
-  result: z.unknown(),
-});
+import { schemaStatusResultDump } from "#shared/schemas/status-result.schema";
 
 export class StatusResult<TResult = unknown, TError = unknown> {
   constructor(
@@ -14,7 +10,7 @@ export class StatusResult<TResult = unknown, TError = unknown> {
   dump(schemaDump: ZodType = schemaStatusResultDump) {
     return schemaDump.parse(this);
   }
-  static init(result: unknown, error?: unknown) {
+  static init(result: unknown, error: unknown = null) {
     return new StatusResult(result, error);
   }
 }

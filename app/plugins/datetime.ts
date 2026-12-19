@@ -18,7 +18,7 @@ export default defineNuxtPlugin({
       .pipe(
         filter(
           (e) =>
-            e.type === $$.config("events.EVENT_LOCALE_CHANGE") && !!e.payload,
+            e.type === $$.config("app.events.EVENT_LOCALE_CHANGE") && !!e.payload,
         ),
         map((e) => `${e.payload}`),
       )
