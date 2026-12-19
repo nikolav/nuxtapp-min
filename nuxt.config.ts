@@ -150,6 +150,17 @@ export default defineNuxtConfig({
 
     databaseUrl: "",
 
+    mail: {
+      transport: {
+        smtp: {
+          host: "",
+          port: undefined,
+          user: "",
+          pass: "",
+        },
+      },
+    },
+
     // Public (exposed to client & server, overridden by NUXT_PUBLIC_*)
     // NUXT_PUBLIC_...
     public: {
