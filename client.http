@@ -14,7 +14,7 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "query": "{ test }"
+  "query": "{ test(data: { fid: \"122333\" }) }"
 }
 
 ###
