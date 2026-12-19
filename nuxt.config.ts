@@ -43,7 +43,6 @@ export default defineNuxtConfig({
         external: [
           //
           "firebase-admin",
-          // "postgres",
         ],
       },
     },
