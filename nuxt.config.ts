@@ -186,8 +186,9 @@ export default defineNuxtConfig({
     // write .output/package.json of external deps
     // (install at host for runtime)
     async close(nuxtapp) {
-      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
+      if (!PROD) return;
       if (isEmpty_(BUILD_OPTIONS.externals)) return;
+      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
 
       const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
 
