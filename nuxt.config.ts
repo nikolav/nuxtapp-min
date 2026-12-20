@@ -117,8 +117,8 @@ export default defineNuxtConfig({
     head: {
       viewport:
         "width=device-width, initial-scale=1.0, shrink-to-fit=no, minimum-scale=1",
-      title: "nuxtapp • nikolav.rs",
-      titleTemplate: "%s • nikolav.rs",
+      title: "nuxtapp • demo.nikolav.rs",
+      titleTemplate: "%s • demo.nikolav.rs",
       meta: [
         { name: "description", content: "NuxtApp --starter" },
         { name: "theme-color", content: "#fafafa" },
@@ -189,8 +189,9 @@ export default defineNuxtConfig({
     // write .output/package.json of external deps
     // (install at host for runtime)
     async close(nuxtapp) {
-      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
+      if (!PROD) return;
       if (isEmpty_(BUILD_OPTIONS.externals)) return;
+      if (nuxtapp.options._prepare || nuxtapp.options.dev) return;
 
       const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
 
@@ -336,7 +337,7 @@ export default defineNuxtConfig({
       "md",
       "lg",
       "xl",
-      "2xl",
+      "xxl",
     ]),
   },
 
