@@ -11,3 +11,5 @@ permissions:
     skills: true
   drizzle-kit:
     skills: true
+  vue-router:
+    skills: true
