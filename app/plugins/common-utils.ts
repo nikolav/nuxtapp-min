@@ -4,6 +4,7 @@ import trim from "lodash-es/trim";
 import isEmpty from "lodash-es/isEmpty";
 import omit from "lodash-es/omit";
 import reduce from "lodash-es/reduce";
+import difference from "lodash-es/difference";
 
 import { onDebug } from "#shared/utils/on-debug/on-debug";
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
@@ -27,6 +28,7 @@ export default defineNuxtPlugin({
       provide: {
         $: {
           // lodash
+          difference,
           reduce,
           omit,
           isEmpty,
