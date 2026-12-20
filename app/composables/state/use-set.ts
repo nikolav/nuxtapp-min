@@ -14,11 +14,11 @@ export const useSet = <T = unknown>(initial: T[] = []) => {
   };
 
   const rm = (...values: T[]) => {
-    items.value = $$.difference([...items.value], values);
+    elements.value = $$.difference([...items.value], values);
   };
 
   const clear = () => {
-    items.value = <T[]>[];
+    elements.value = <T[]>[];
   };
 
   return {
