@@ -14,7 +14,8 @@
     "rebuild:clean": "bash ./rebuild-clean.sh ",
     "rebuild:clean:log": "pnpm rebuild:clean > ./output-log.txt 2>&1 ",
     "rebuild:log": "pnpm run rebuild > ./output-log.txt 2>&1 ",
-    "tinker": "tsx tinker.ts "
+    "tinker": "tsx tinker.ts ",
+    "wipe:clean": "bash ./wipe-clean.sh "
   },
   "dependencies": {
     "@nuxt/fonts": "^1.2.2",
