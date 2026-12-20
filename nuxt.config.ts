@@ -334,7 +334,7 @@ export default defineNuxtConfig({
       "md",
       "lg",
       "xl",
-      "2xl",
+      "xxl",
     ]),
   },
 
