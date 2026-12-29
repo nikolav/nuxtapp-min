@@ -1,6 +1,4 @@
 export const useSet = <T = unknown>(initial: T[] = []) => {
-  const { $$ } = useNuxtApp();
-
   const elements = shallowRef<T[]>([...new Set(initial)]);
   const items = computed({
     get: () => elements.value,
@@ -14,11 +12,15 @@ export const useSet = <T = unknown>(initial: T[] = []) => {
   };
 
   const rm = (...values: T[]) => {
-    elements.value = $$.difference([...items.value], values);
+    items.value = items.value.filter((item) => !values.includes(item));
   };
 
   const clear = () => {
-    elements.value = <T[]>[];
+    items.value = <T[]>[];
+  };
+
+  const use = (collection: T[]) => {
+    items.value = collection;
   };
 
   return {
@@ -26,5 +28,6 @@ export const useSet = <T = unknown>(initial: T[] = []) => {
     push,
     rm,
     clear,
+    use,
   };
 };

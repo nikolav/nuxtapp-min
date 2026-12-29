@@ -4,4 +4,5 @@
   --font-app-serif: var(--app-ff-serif);
   --font-app-mono: var(--app-ff-mono);
   --font-app-comic: var(--app-ff-comic);
+  --font-app-system: var(--app-ff-system);
 }

@@ -11,7 +11,7 @@ export const toObservable = <T = unknown>(input: TMaybeAsync<T>) => {
   if (isPromiseLike<T>(input)) return from(input);
 
   // lists
-  if (isArrayLikeObject(input)) return from(Array.from(input));
+  if (isArrayLikeObject(input)) return from(<T[]>Array.from(input));
 
   // values
   return of(input);
