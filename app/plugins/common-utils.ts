@@ -1,10 +1,10 @@
+import difference from "lodash-es/difference";
 import get from "lodash-es/get";
-import isString from "lodash-es/isString";
-import trim from "lodash-es/trim";
 import isEmpty from "lodash-es/isEmpty";
+import isString from "lodash-es/isString";
 import omit from "lodash-es/omit";
 import reduce from "lodash-es/reduce";
-import difference from "lodash-es/difference";
+import trim from "lodash-es/trim";
 
 import { onDebug } from "#shared/utils/on-debug/on-debug";
 import { parseBoolean } from "#shared/utils/parse-boolean/parse-boolean";
@@ -29,12 +29,12 @@ export default defineNuxtPlugin({
         $: {
           // lodash
           difference,
-          reduce,
-          omit,
-          isEmpty,
-          trim,
-          isString,
           get,
+          isEmpty,
+          isString,
+          omit,
+          reduce,
+          trim,
 
           // other 3rd party
           uuid,
