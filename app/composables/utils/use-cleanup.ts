@@ -1,10 +1,12 @@
 import { from, of } from "rxjs";
 import { catchError, finalize, map, mergeMap, reduce } from "rxjs/operators";
 
+import { useSet } from "~/composables/state/use-set";
+
 const CONCURRENCY = 22;
 export const useCleanup = <T = void>() => {
   const { $$ } = useNuxtApp();
-  const gc = new Set<TFnMaybeAsync<T>>();
+  const gc = useSet<TFnMaybeAsync<T>>();
 
   const reset = () => {
     gc.clear();
@@ -14,8 +16,8 @@ export const useCleanup = <T = void>() => {
   };
   const run = async () => {
     await $$.resolved(
-      !$$.isEmpty(gc)
-        ? from(Array.from(gc)).pipe(
+      !$$.isEmpty(gc.items.value)
+        ? from(gc.items.value).pipe(
             // execut cleanup
             mergeMap(
               (cleanup) =>

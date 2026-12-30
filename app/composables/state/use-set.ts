@@ -7,7 +7,7 @@ export const useSet = <T = unknown>(initial: T[] = []) => {
     },
   });
 
-  const push = (...values: T[]) => {
+  const add = (...values: T[]) => {
     items.value = [...items.value, ...values];
   };
 
@@ -19,15 +19,10 @@ export const useSet = <T = unknown>(initial: T[] = []) => {
     items.value = <T[]>[];
   };
 
-  const use = (collection: T[]) => {
-    items.value = collection;
-  };
-
   return {
     items,
-    push,
+    add,
     rm,
     clear,
-    use,
   };
 };
