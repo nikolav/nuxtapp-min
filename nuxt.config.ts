@@ -126,7 +126,14 @@ export default defineNuxtConfig({
       link: [
         //
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
         { rel: "stylesheet", href: "/layers.css" },
+        {
+          rel: "manifest",
+          href: "/manifest.json",
+          // # if manifest is served behind authentication/cookies
+          // crossorigin: "use-credentials",
+        },
       ],
       bodyAttrs: {},
       script: [],
