@@ -24,6 +24,7 @@
     "@nuxtjs/seo": "^6.1.0",
     "@pinia/nuxt": "^1.0.3",
     "@tailwindcss/vite": "^4.3.5",
+    "@vite-pwa/nuxt": "^2.0.5",
     "@vueuse/components": "^15.1.0",
     "@vueuse/core": "^15.1.0",
     "@vueuse/rxjs": "^15.1.0",

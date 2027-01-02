@@ -6,14 +6,17 @@
  */
 
 importScripts(
+  //
   "https://cdnjs.cloudflare.com/ajax/libs/workbox-sw/7.4.1/workbox-sw.js",
-); //
+);
+
+const REVISION_KEY = "1b6d5711-6d55-5ce8-8591-8697d7a32cd7";
 
 // ---------------------------------------------------------------------------
 // 1. Configuration & Cache Keys
 // ---------------------------------------------------------------------------
 const VERSION = "v1.0.0";
-const CACHE_PREFIX = "app:ac8eeb42-2dbd-5397-b805-65f317ffbaec-";
+const CACHE_PREFIX = `app:${REVISION_KEY}`;
 
 const CACHES = {
   static: `${CACHE_PREFIX}-static-${VERSION}`,
@@ -56,7 +59,12 @@ if (!self.workbox) {
   const { precacheAndRoute, cleanupOutdatedCaches } = self.workbox.precaching;
   const { registerRoute, setCatchHandler, NavigationRoute } =
     self.workbox.routing;
-  const { NetworkFirst, StaleWhileRevalidate } = self.workbox.strategies;
+  const {
+    //
+    NetworkFirst,
+    StaleWhileRevalidate,
+    // CacheFirst,
+  } = self.workbox.strategies;
   const { CacheableResponsePlugin } = self.workbox.cacheableResponse;
   const { ExpirationPlugin } = self.workbox.expiration;
 

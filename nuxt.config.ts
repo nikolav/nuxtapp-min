@@ -83,6 +83,7 @@ export default defineNuxtConfig({
     "nuxt-security",
     "@nuxtjs/seo",
     "@nuxt/icon",
+    "@vite-pwa/nuxt",
   ],
 
   prerender: {
@@ -422,6 +423,8 @@ export default defineNuxtConfig({
       // sizeLimitKb: 256,
     },
   },
+
+  pwa: {},
 
   ////////
   ////////
